@@ -1,0 +1,40 @@
+---
+const A = '/assets/home/';
+const posts = [
+  ['Hair Treatments','5 min read','PRP or mesotherapy: which treatment suits you?','why-1.jpg','/blog/prp-or-mesotherapy'],
+  ['Recovery','4 min read','Your first two weeks after a hair transplant','hero-pill-2.jpg','/blog/first-two-weeks-after-hair-transplant'],
+  ['Female Hair Loss','5 min read','Female hair loss: causes and options','blog-4.jpg','/blog/female-hair-loss-causes-and-options'],
+];
+const all = `<a class="cta cta--lg blog__all" href="/blog"><span class="ul">View all articles</span><img src="${A}arrow-20.svg" width="20" height="20" alt=""></a>`;
+---
+  <section class="blog" aria-labelledby="blog-t">
+    <div class="wrap blog__in">
+      <div class="blog__hd">
+        <div class="blog__ttl">
+          <p class="eyebrow">Blog</p>
+          <h2 class="h2" id="blog-t">Guides, results and news.<br><span class="tt">Straight from our specialists.</span></h2>
+        </div>
+        <Fragment set:html={all} />
+      </div>
+      <div class="blog__body">
+        <a class="post-f" href="/blog/natural-hairline-design">
+          <span class="post-f__img"><img src={`${A}hero-bg.jpg`} alt="Vinci surgeon measuring a patient's hairline" loading="lazy" decoding="async"></span>
+          <span class="post-f__body">
+            <span class="pmeta"><span>Hair Transplant</span><i></i><span>6 min read</span></span>
+            <span class="post-f__t">How we design a natural hairline</span>
+            <span class="post-f__d">What our surgeons look at before a single graft is placed: your face, your age and your long-term goals.</span>
+            <span class="cta cta--lg"><span class="ul">Read article</span><img src={`${A}arrow-20.svg`} width="20" height="20" alt=""></span>
+          </span>
+        </a>
+        <ul class="posts">
+          {posts.map(p=>(
+            <li><a class="post" href={p[4]}>
+              <span class="post__img"><img src={`${A}${p[3]}`} alt="" loading="lazy" decoding="async"></span>
+              <span class="post__txt"><span class="pmeta"><span>{p[0]}</span><i></i><span>{p[1]}</span></span><span class="post__t">{p[2]}</span></span>
+              <img class="post__arr" src={`${A}arrow-20-gray.svg`} width="20" height="20" alt="">
+            </a></li>))}
+        </ul>
+        <div class="blog__all-m"><Fragment set:html={all} /></div>
+      </div>
+    </div>
+  </section>

@@ -1,0 +1,16 @@
+---
+const row = (ids:number[]) => [...ids, ...ids, ...ids];
+const r1 = [1,2,3,4,5,6], r2 = [7,8,9,10,11,12];
+---
+  <section class="team" id="team" aria-labelledby="team-t">
+    <div class="wrap team__hd">
+      <p class="eyebrow">Meet the team</p>
+      <h2 class="h-xl" id="team-t">One team,<br><span class="tt">with you at every step.</span></h2>
+      <p class="lead team__lead">Surgeons, doctors, nurses and patient advisors who specialise in hair restoration — and stay with you long after your procedure.</p>
+    </div>
+    <div class="team__mq" aria-hidden="true">
+      <div class="team__row">{row(r1).map(n=>(<img src={`/assets/home/team-${n}.jpg`} width="142" height="142" alt="" loading="lazy" decoding="async">))}</div>
+      <div class="team__row team__row--rev">{row(r2).map(n=>(<img src={`/assets/home/team-${n}.jpg`} width="142" height="142" alt="" loading="lazy" decoding="async">))}</div>
+    </div>
+    <a class="btn btn--primary btn--lg" href="/team-members">Meet the team</a>
+  </section>

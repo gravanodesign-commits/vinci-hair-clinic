@@ -217,3 +217,40 @@ tabs.forEach((t,i)=>t.addEventListener('click',()=>{const y=mqStack.matches?nat[
 
 
 }
+
+/* How it works: auto-advance every 5s, click/tap to pick; pauses while hovered */
+(function(){
+  const sec=document.querySelector('.hiw'); if(!sec) return;
+  const steps=[...sec.querySelectorAll('.hstep')], scenes=[...sec.querySelectorAll('.hscene')];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur=0, t=null, visible=false;
+  const DUR=5000;
+  function go(i){
+    cur=(i+steps.length)%steps.length;
+    steps.forEach((s,k)=>{s.classList.toggle('is-on',k===cur);s.setAttribute('aria-selected',k===cur);
+      const bar=s.querySelector('.hstep__bar i'); bar.style.animation='none'; void bar.offsetWidth; bar.style.animation='';});
+    scenes.forEach((s,k)=>{s.classList.toggle('is-on',k===cur);s.setAttribute('aria-hidden',k!==cur);});
+    schedule();
+  }
+  function schedule(){ clearTimeout(t); if(reduce||!visible||sec.classList.contains('is-paused')) return; t=setTimeout(()=>go(cur+1),DUR); }
+  steps.forEach((s,i)=>s.addEventListener('click',()=>go(i)));
+  const vis=sec.querySelector('.hiw__in');
+  vis.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches){sec.classList.add('is-paused');clearTimeout(t);}});
+  vis.addEventListener('mouseleave',()=>{sec.classList.remove('is-paused');go(cur);});
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting; if(visible) go(cur); else clearTimeout(t);},{threshold:.35}).observe(sec);
+  if(reduce) sec.style.setProperty('--hdur','0s');
+})();
+
+/* Patient stories: thumbnails switch the featured story */
+(function(){
+  const sec=document.querySelector('.tst'); if(!sec) return;
+  const th=[...sec.querySelectorAll('.tthumb')], imgs=[...sec.querySelectorAll('.tst__video>img')];
+  const set=(f,v)=>sec.querySelectorAll(`[data-f="${f}"]`).forEach(e=>e.textContent=v);
+  th.forEach((b,i)=>b.addEventListener('click',()=>{
+    th.forEach((x,k)=>{x.classList.toggle('is-on',k===i);x.setAttribute('aria-selected',k===i);});
+    imgs.forEach((x,k)=>x.classList.toggle('is-on',k===i));
+    const d=b.dataset; set('name',d.name); set('meta',d.meta); set('dur',d.dur); set('quote',d.quote);
+    set('meta2',d.meta+(i===0?' — placeholder, replace with a real review':''));
+    sec.querySelector('.tst__video').setAttribute('aria-label',`Play ${d.name}'s story`);
+  }));
+})();

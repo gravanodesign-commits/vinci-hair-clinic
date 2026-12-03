@@ -1,101 +1,64 @@
 ---
+const check = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="#fff" d="M6.3 10.47l6.05-6.05a.48.48 0 0 1 .35-.15c.14 0 .27.05.37.15.1.1.15.22.15.35 0 .14-.05.27-.15.37l-6.42 6.41a.48.48 0 0 1-.35.15.48.48 0 0 1-.35-.15L2.92 8.52a.48.48 0 0 1-.15-.35c.01-.15.07-.27.17-.37.1-.1.22-.15.37-.15.13 0 .25.05.35.15z"/></svg>`;
+const I = '/assets/icons/';
+const services = [
+  { id:'svc-transplant', title:'Hair Transplants', desc:'Healthy follicles moved to thinning areas, with every hairline planned by specialist surgeons.',
+    feats:[['svc-sparkles','/hair-transplant/hairline-design','Natural hairline design',' planned around your face, age and long-term goals',' planned around your face and goals'],
+           ['svc-stethoscope','/team-members','Specialist surgeons',' and dedicated hair restoration teams at every clinic'],
+           ['svc-shield','/aftercare','Lifetime aftercare',' with follow-ups at every stage of your journey']],
+    cta:['/hair-transplant','Explore hair transplants'], img:'/assets/home/hero-bg.jpg', pos:'-168px', alt:"Vinci surgeon measuring a patient's hairline",
+    chip:'FUE · DHI · Beard & eyebrow', badge:'svc-sparkles', t:'Your hairline plan', s:'FUE · 3,200 grafts · 1 day', meta:['Hairline design','Approved'] },
+  { id:'svc-treatments', title:'Hair Treatments', desc:'Non-surgical treatments to slow hair loss and strengthen existing hair, led by our doctors.',
+    feats:[['svc-syringe','/mesotherapy','Mesotherapy',' to nourish the scalp with vitamins and growth factors'],
+           ['svc-clipboard','/prp','PRP therapy',' using your own platelets to reactivate weakened follicles'],
+           ['svc-chart','/laser-cap','Laser therapy',' to boost circulation and support thicker, stronger hair']],
+    cta:['/hair-treatments','Explore hair treatments'], img:'/assets/img/svc-treatments.jpg', pos:'-108px', alt:'Vinci doctor giving a patient a scalp treatment',
+    chip:'PRP · Laser · Mesotherapy', badge:'svc-syringe', t:'PRP therapy', s:'Session 4 of 6', progress:true, meta:['Next session','Thu · 10:30'] },
+  { id:'svc-products', title:'Hair Growth Products', desc:'Doctor-prescribed products delivered to your door, to protect and boost your results.',
+    feats:[['svc-pill','/hair-growth-products','Doctor-prescribed',' products chosen for your type of hair loss'],
+           ['svc-truck','/online-store','Delivered monthly,',' straight to your door'],
+           ['svc-sparkles','/hair-growth-products','Protects your results,',' ideal after a transplant']],
+    cta:['/online-store','Shop hair growth products'], img:'/assets/img/svc-products.jpg', pos:'-170px', alt:'Maxogaine Forte hair growth products',
+    chip:'Prescribed by our doctors', thumb:'/assets/img/maxogaine-thumb.png', t:'Maxogaine Forte', s:'Monthly kit · Dispatched', meta:['Next delivery','In 30 days'] },
+];
 ---
   <section class="svc" id="services" aria-labelledby="svc-t">
     <div class="wrap">
       <div class="svc__intro">
         <div class="svc__txt">
           <p class="eyebrow">Our Services</p>
-          <h2 class="h-xl svc__title" id="svc-t">Treatments <span class="m-only">&amp; Services<br></span><span class="tt">for every stage of hair loss.</span></h2>
+          <h2 class="h-xl svc__title" id="svc-t">Treatments for every stage of hair loss.</h2>
           <p class="lead svc__sub">From permanent transplants to doctor-led treatments and products, choose the path that fits your hair.</p>
         </div>
         <div class="tabs" role="tablist" aria-label="Services">
-          <button class="tab is-active" role="tab" aria-selected="true" data-to="svc-transplant">Hair Transplants</button>
-          <button class="tab" role="tab" aria-selected="false" data-to="svc-treatments">Hair Treatments</button>
-          <button class="tab" role="tab" aria-selected="false" data-to="svc-products">Hair Growth Products</button>
+          {services.map((s,i)=>(<button class={`tab${i===0?' is-active':''}`} role="tab" aria-selected={i===0?'true':'false'} data-to={s.id}>{s.title}</button>))}
         </div>
       </div>
       <div class="splits">
-        <article class="split" id="svc-transplant">
+        {services.map(s=>(
+        <article class="split" id={s.id}>
           <div class="split__in">
             <div class="split__body">
               <div class="split__head">
-                <p class="split__eye"><span class="d-only">Hair Transplants</span><span class="m-only">Surgical restoration</span></p>
-                <h3 class="h-xl">Hair transplant <span class="tt">for<br class="d-only"> permanent results.</span></h3>
-                <p class="split__desc">Healthy follicles moved to thinning areas, with every hairline planned by specialist surgeons.</p>
+                <h3 class="split__t">{s.title}</h3>
+                <p class="split__desc">{s.desc}</p>
               </div>
-              <div class="divider"></div>
               <ul class="feats">
-                <li><img src="/assets/icons/svc-sparkles.svg" width="20" height="20" alt=""><span><a class="ul" href="/hair-transplant/hairline-design">Natural hairline design</a> planned around your face, age and long-term goals</span></li>
-                <li><img src="/assets/icons/svc-stethoscope.svg" width="20" height="20" alt=""><span><a class="ul" href="/team-members">Specialist surgeons</a> and dedicated hair restoration teams at every clinic</span></li>
-                <li><img src="/assets/icons/svc-shield.svg" width="20" height="20" alt=""><span><a class="ul" href="/aftercare">Lifetime aftercare</a> with follow-ups at every stage of your journey</span></li>
+                {s.feats.map(f=>(<li><img src={`${I}${f[0]}.svg`} width="20" height="20" alt=""><span><a class="ul" href={f[1]}>{f[2]}</a>{f[4]?(<><span class="d-only">{f[3]}</span><span class="m-only">{f[4]}</span></>):f[3]}</span></li>))}
               </ul>
-              <a class="cta" href="/hair-transplant"><span class="ul">Explore hair transplant</span><img src="/assets/icons/ui-arrow-20.svg" width="20" height="20" alt=""></a>
+              <a class="cta" href={s.cta[0]}><span class="ul">{s.cta[1]}</span><img src="/assets/icons/ui-arrow-20.svg" width="16" height="16" alt=""></a>
             </div>
-            <div class="media">
-              <img src="/assets/img/svc-transplant.jpg" alt="Vinci surgeon measuring a patient's hairline" loading="lazy" decoding="async">
-              <span class="chip"><i></i>FUE · DHI · Beard &amp; eyebrow</span>
+            <div class="media" style={`--y:${s.pos}`}>
+              <img src={s.img} alt={s.alt} loading="lazy" decoding="async">
+              <span class="chip"><i></i><span class="d-only">{s.chip}</span><span class="m-only">{s.title}</span></span>
               <div class="fcard">
-                <div class="fcard__hd"><span class="badge"><img src="/assets/icons/svc-sparkles.svg" width="20" height="20" alt=""></span><span class="fcard__t"><b>Your hairline plan</b><span>FUE · 3,200 grafts · 1 day</span></span><span class="status"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="#fff" d="M6.3 10.47l6.05-6.05a.48.48 0 0 1 .35-.15c.14 0 .27.05.37.15.1.1.15.22.15.35 0 .14-.05.27-.15.37l-6.42 6.41a.48.48 0 0 1-.35.15.48.48 0 0 1-.35-.15L2.92 8.52a.48.48 0 0 1-.15-.35c.01-.15.07-.27.17-.37.1-.1.22-.15.37-.15.13 0 .25.05.35.15z"/></svg></span></div>
-                <div class="fcard__meta"><span>Hairline design</span><span>Approved</span></div>
+                <div class="fcard__hd">{s.thumb?<span class="badge badge--img"><img src={s.thumb} alt=""></span>:<span class="badge"><img src={`${I}${s.badge}.svg`} width="20" height="20" alt=""></span>}<span class="fcard__t"><b>{s.t}</b><span>{s.s}</span></span><span class="status" set:html={check}></span></div>
+                {s.progress && <div class="progress"><i></i></div>}
+                <div class="fcard__meta"><span>{s.meta[0]}</span><span>{s.meta[1]}</span></div>
               </div>
             </div>
           </div>
-        </article>
-
-        <article class="split" id="svc-treatments">
-          <div class="split__in">
-            <div class="split__body">
-              <div class="split__head">
-                <p class="split__eye"><span class="d-only">Hair Treatments</span><span class="m-only">Non-surgical care</span></p>
-                <h3 class="h-xl">Hair treatments<br> <span class="tt">without surgery.</span></h3>
-                <p class="split__desc">Non-surgical treatments to slow hair loss and strengthen existing hair, led by our doctors.</p>
-              </div>
-              <div class="divider"></div>
-              <ul class="feats">
-                <li><img src="/assets/icons/svc-syringe.svg" width="20" height="20" alt=""><span><a class="ul" href="/mesotherapy">Mesotherapy</a> to nourish the scalp with vitamins and growth factors</span></li>
-                <li><img src="/assets/icons/svc-clipboard.svg" width="20" height="20" alt=""><span><a class="ul" href="/prp">PRP therapy</a> using your own platelets to reactivate weakened follicles</span></li>
-                <li><img src="/assets/icons/svc-chart.svg" width="20" height="20" alt=""><span><a class="ul" href="/laser-cap">Laser therapy</a> to boost circulation and support thicker, stronger hair</span></li>
-              </ul>
-              <a class="cta" href="/hair-treatments"><span class="ul">Explore hair treatments</span><img src="/assets/icons/ui-arrow-20.svg" width="20" height="20" alt=""></a>
-            </div>
-            <div class="media">
-              <img src="/assets/img/svc-treatments.jpg" alt="Vinci doctor giving a patient a scalp treatment" loading="lazy" decoding="async">
-              <span class="chip"><i></i>PRP · Laser · Mesotherapy</span>
-              <div class="fcard">
-                <div class="fcard__hd"><span class="badge"><img src="/assets/icons/svc-syringe.svg" width="20" height="20" alt=""></span><span class="fcard__t"><b>PRP therapy</b><span>Session 4 of 6</span></span><span class="status"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="#fff" d="M6.3 10.47l6.05-6.05a.48.48 0 0 1 .35-.15c.14 0 .27.05.37.15.1.1.15.22.15.35 0 .14-.05.27-.15.37l-6.42 6.41a.48.48 0 0 1-.35.15.48.48 0 0 1-.35-.15L2.92 8.52a.48.48 0 0 1-.15-.35c.01-.15.07-.27.17-.37.1-.1.22-.15.37-.15.13 0 .25.05.35.15z"/></svg></span></div>
-                <div class="progress"><i></i></div>
-                <div class="fcard__meta"><span>Next session</span><span>Thu · 10:30</span></div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="split" id="svc-products">
-          <div class="split__in">
-            <div class="split__body">
-              <div class="split__head">
-                <p class="split__eye"><span class="d-only">Hair Growth Products</span><span class="m-only">At-home care</span></p>
-                <h3 class="h-xl">Hair growth products<br class="d-only"> <span class="tt">for lasting results.</span></h3>
-                <p class="split__desc">Doctor-prescribed products delivered to your door, to protect and boost your results.</p>
-              </div>
-              <div class="divider"></div>
-              <ul class="feats">
-                <li><img src="/assets/icons/svc-pill.svg" width="20" height="20" alt=""><span><a class="ul" href="/hair-growth-products">Doctor-prescribed</a> products chosen for your type of hair loss</span></li>
-                <li><img src="/assets/icons/svc-truck.svg" width="20" height="20" alt=""><span><a class="ul" href="/online-store">Delivered monthly,</a> straight to your door</span></li>
-                <li><img src="/assets/icons/svc-sparkles.svg" width="20" height="20" alt=""><span><a class="ul" href="/hair-growth-products">Protects your results,</a> ideal after a transplant</span></li>
-              </ul>
-              <a class="cta" href="/online-store"><span class="ul">Shop hair growth products</span><img src="/assets/icons/ui-arrow-20.svg" width="20" height="20" alt=""></a>
-            </div>
-            <div class="media">
-              <img src="/assets/img/svc-products.jpg" alt="Maxogaine Forte hair growth products" loading="lazy" decoding="async">
-              <span class="chip"><i></i>Prescribed by our doctors</span>
-              <div class="fcard">
-                <div class="fcard__hd"><span class="badge badge--img"><img src="/assets/img/maxogaine-thumb.png" alt=""></span><span class="fcard__t"><b>Maxogaine Forte</b><span>Monthly kit · Dispatched</span></span><span class="status"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="#fff" d="M6.3 10.47l6.05-6.05a.48.48 0 0 1 .35-.15c.14 0 .27.05.37.15.1.1.15.22.15.35 0 .14-.05.27-.15.37l-6.42 6.41a.48.48 0 0 1-.35.15.48.48 0 0 1-.35-.15L2.92 8.52a.48.48 0 0 1-.15-.35c.01-.15.07-.27.17-.37.1-.1.22-.15.37-.15.13 0 .25.05.35.15z"/></svg></span></div>
-                <div class="fcard__meta"><span>Next delivery</span><span>In 30 days</span></div>
-              </div>
-            </div>
-          </div>
-        </article>
+        </article>))}
       </div>
     </div>
   </section>

@@ -1,12 +1,12 @@
 ---
 ---
   <section class="hero" aria-label="Introduction">
-    <div class="hero__bg" role="img" aria-label="Vinci surgeon planning a patient's hairline"></div>
+    <div class="hero__bg" aria-hidden="true"><img src="/assets/home/hero-bg.jpg" alt="" fetchpriority="high"></div>
     <div class="hero__content">
-      <a class="stars" href="https://uk.trustpilot.com/review/vincihairclinic.com" target="_blank" rel="noopener" aria-label="Rated 4.5 out of 5 on Trustpilot">
-        <i><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7L12 17.5 5.8 21.2l1.6-7L2 9.5l7.1-.6z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7L12 17.5 5.8 21.2l1.6-7L2 9.5l7.1-.6z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7L12 17.5 5.8 21.2l1.6-7L2 9.5l7.1-.6z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7L12 17.5 5.8 21.2l1.6-7L2 9.5l7.1-.6z"/></svg></i><i class="half"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7L12 17.5 5.8 21.2l1.6-7L2 9.5l7.1-.6z"/></svg></i>
-      </a>
-      <h1>Top #1 Clinic in <em>Hair Restoration</em></h1>
+      <h1>
+        <span class="hl">Leading the way in <img class="hpill hpill--1" src="/assets/home/hero-bg.jpg" alt=""></span>
+        <span class="hl"><img class="hpill" src="/assets/home/hero-pill-2.jpg" alt=""><em>Hair Restoration.</em></span>
+      </h1>
       <p class="hero__sub">Over a decade of excellence in the art of hair restoration.</p>
       <div class="ticker" aria-live="off">
         <ul>
@@ -16,10 +16,6 @@
           <li><svg viewBox="0 0 20 20" class="tk"><path fill="#fff" fill-opacity=".5" d="M7.49935 15H12.0827C12.3188 15 12.5375 14.941 12.7389 14.8229C12.9403 14.7049 13.0827 14.5417 13.166 14.3334L14.916 10.25C14.9438 10.1806 14.9646 10.1111 14.9785 10.0417C14.9924 9.97224 14.9993 9.9028 14.9993 9.83335V9.16669C14.9993 8.93058 14.9195 8.73266 14.7598 8.57294C14.6 8.41322 14.4021 8.33335 14.166 8.33335H10.3327L10.8327 5.50002C10.8605 5.36113 10.8535 5.22919 10.8118 5.10419C10.7702 4.97919 10.7007 4.86808 10.6035 4.77085L9.99935 4.16669L6.16602 8.33335C6.0549 8.44446 5.97157 8.56946 5.91602 8.70835C5.86046 8.84724 5.83268 9.00002 5.83268 9.16669V13.3334C5.83268 13.7917 5.99588 14.184 6.32227 14.5104C6.64865 14.8368 7.04102 15 7.49935 15ZM9.99935 18.3334C8.84657 18.3334 7.76324 18.1146 6.74935 17.6771C5.73546 17.2396 4.85352 16.6459 4.10352 15.8959C3.35352 15.1459 2.75977 14.2639 2.32227 13.25C1.88477 12.2361 1.66602 11.1528 1.66602 10C1.66602 8.84724 1.88477 7.76391 2.32227 6.75002C2.75977 5.73613 3.35352 4.85419 4.10352 4.10419C4.85352 3.35419 5.73546 2.76044 6.74935 2.32294C7.76324 1.88544 8.84657 1.66669 9.99935 1.66669C11.1521 1.66669 12.2355 1.88544 13.2493 2.32294C14.2632 2.76044 15.1452 3.35419 15.8952 4.10419C16.6452 4.85419 17.2389 5.73613 17.6764 6.75002C18.1139 7.76391 18.3327 8.84724 18.3327 10C18.3327 11.1528 18.1139 12.2361 17.6764 13.25C17.2389 14.2639 16.6452 15.1459 15.8952 15.8959C15.1452 16.6459 14.2632 17.2396 13.2493 17.6771C12.2355 18.1146 11.1521 18.3334 9.99935 18.3334Z"/></svg>+100,000 satisfied customers</li>
         </ul>
       </div>
+      <a class="btn btn--secondary hero__cta" href="/evaluation">Get a quote</a>
     </div>
-    <form class="form" action="/evaluation" method="get">
-      <label class="sr-only" for="heroEmail">Your email</label>
-      <input id="heroEmail" name="email" type="email" placeholder="Your email" autocomplete="email" required>
-      <button class="btn btn--secondary" type="submit">Get a quote</button>
-    </form>
   </section>

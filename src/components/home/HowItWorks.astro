@@ -1,0 +1,48 @@
+---
+const I = '/assets/icons/';
+const check = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="#fff" d="M6.3 10.47l6.05-6.05a.48.48 0 0 1 .35-.15c.14 0 .27.05.37.15.1.1.15.22.15.35 0 .14-.05.27-.15.37l-6.42 6.41a.48.48 0 0 1-.35.15.48.48 0 0 1-.35-.15L2.92 8.52a.48.48 0 0 1-.15-.35c.01-.15.07-.27.17-.37.1-.1.22-.15.37-.15.13 0 .25.05.35.15z"/></svg>`;
+const steps = [
+  { t:'Free evaluation', d:'Online or in clinic, a specialist assesses your hair loss and goals.', icon:'svc-clipboard',
+    sub:'With a hair restoration specialist', rows:[['Hair loss assessment','Done'],['Photos reviewed','Done'],['Specialist call','Thu · 10:30']], left:['Online or in clinic','30 minutes'], right:'No obligation' },
+  { t:'Your personalised plan', d:'A hairline design, graft estimate and clear quote, made for you.', icon:'svc-sparkles',
+    sub:'Prepared by your specialist', rows:[['Hairline design','Ready'],['Graft estimate','3,200 grafts'],['Your quote','Sent']], left:['Made for you','Clear pricing'], right:'0% finance available' },
+  { t:'Procedure day', d:'Led by specialist surgeons, under local anaesthetic, home the same day.', icon:'svc-stethoscope',
+    sub:'Led by specialist surgeons', rows:[['Anaesthetic','Local'],['Procedure','1 day'],['Going home','Same day']], left:['Specialist surgeons','Local anaesthetic'], right:'Home the same day' },
+  { t:'Aftercare & results', d:'Follow-ups at every stage, until you see your final results.', icon:'svc-shield',
+    sub:'Follow-ups at every stage', rows:[['1-week check','Done'],['3-month review','Booked'],['Final results','12 months']], left:['Lifetime aftercare','Regular follow-ups'], right:'Final results' },
+];
+---
+  <section class="hiw" id="how" aria-labelledby="hiw-t">
+    <div class="wrap hiw__in">
+      <div class="hiw__hd">
+        <div class="hiw__ttl">
+          <p class="eyebrow">How it works</p>
+          <h2 class="h2" id="hiw-t">From first consultation<br><span class="tt">to lifelong results.</span></h2>
+        </div>
+        <p class="hiw__lead">Every step is led by our specialists, so you always know what comes next — from your free evaluation to your final results.</p>
+      </div>
+      <div class="hiw__steps" role="tablist" aria-label="Steps">
+        {steps.map((s,i)=>(
+          <button class={`hstep${i===0?' is-on':''}`} role="tab" aria-selected={i===0?'true':'false'} data-i={i}>
+            <span class="hstep__bar"><i></i></span>
+            <span class="hstep__t"><span class="hstep__n">{String(i+1).padStart(2,'0')}</span><span class="hstep__name">{s.t}</span></span>
+            <span class="hstep__d">{s.d}</span>
+          </button>))}
+      </div>
+      <div class="hiw__vis">
+        <div class="hiw__stage">
+          <img src="/assets/home/hero-bg.jpg" alt="" loading="lazy" decoding="async">
+          {steps.map((s,i)=>(
+            <div class={`hscene${i===0?' is-on':''}`} data-i={i} aria-hidden={i===0?'false':'true'}>
+              <span class="hnode hnode--l1"><i></i>{s.left[0]}</span><span class="hline hline--l1"></span>
+              <span class="hnode hnode--l2"><i></i>{s.left[1]}</span><span class="hline hline--l2"></span>
+              <span class="hline hline--r"></span><span class="hnode hnode--r"><i></i>{s.right}</span>
+              <div class="hcard">
+                <div class="hcard__hd"><span class="badge"><img src={`${I}${s.icon}.svg`} width="20" height="20" alt=""></span><span class="fcard__t"><b>{s.t}</b><span>{s.sub}</span></span><span class="status" set:html={check}></span></div>
+                {s.rows.map(r=>(<div class="hcard__row"><span>{r[0]}</span><span>{r[1]}</span></div>))}
+              </div>
+            </div>))}
+        </div>
+      </div>
+    </div>
+  </section>

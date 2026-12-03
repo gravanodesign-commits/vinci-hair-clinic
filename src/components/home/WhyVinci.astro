@@ -1,16 +1,26 @@
 ---
+const feats = [
+  ['Specialist surgeons','Every procedure is planned and led by surgeons who specialise in hair restoration.','Vinci surgeon examining a patient'],
+  ['Harley Street standards','The same protocols and quality checks in every clinic, from London to São Paulo.','Harley Street sign in London'],
+  ['Lifetime aftercare','Follow-ups at every stage of your journey, long after your procedure.','Vinci nurse at a patient follow-up'],
+  ['100,000+ patients','Over a decade helping patients regain their confidence — and counting.','Smiling Vinci patient after treatment'],
+];
 ---
   <section class="why" aria-labelledby="why-t">
     <div class="wrap why__in">
       <div class="why__head">
         <p class="eyebrow">Why Vinci</p>
         <h2 class="h2" id="why-t">Why patients choose Vinci.<br><span class="tt">Since 2006.</span></h2>
+        <p class="why__lead">Natural, lasting results start with the right team. Every Vinci clinic follows the same standards, from your first evaluation to your final check-up.</p>
+        <a class="btn btn--primary btn--lg why__btn" href="/evaluation">Book a free evaluation</a>
       </div>
-      <div class="why__grid">
-        <div class="feat"><h3>Specialist surgeons</h3><p>Every procedure is planned and led by surgeons who specialise in hair restoration.</p></div>
-        <div class="feat"><h3>Harley Street standards</h3><p>The same protocols and quality checks in every clinic, from London to São Paulo.</p></div>
-        <div class="feat"><h3>Lifetime aftercare</h3><p>Follow-ups at every stage of your journey, long after your procedure.</p></div>
-        <div class="feat"><h3>100,000+ patients</h3><p>Over a decade helping patients regain their confidence — and counting.</p></div>
-      </div>
+      <ol class="why__list">
+        {feats.map((f,i)=>(
+          <li class="wf">
+            <span class="wf__img"><img src={`/assets/home/why-${i+1}.jpg`} width="96" height="96" alt={f[2]} loading="lazy" decoding="async"></span>
+            <span class="wf__txt"><b>{f[0]}</b><span>{f[1]}</span></span>
+            <span class="wf__n">{String(i+1).padStart(2,'0')}</span>
+          </li>))}
+      </ol>
     </div>
   </section>

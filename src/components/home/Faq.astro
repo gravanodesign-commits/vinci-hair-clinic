@@ -1,0 +1,23 @@
+---
+// Answers are draft copy — review with the clinical team before launch.
+const qa = [
+  ['How much does a hair transplant cost?','The cost depends on how many grafts you need and the technique that suits you. After your free evaluation, you get a clear, fixed quote with no hidden fees.'],
+  ['Am I a good candidate for a hair transplant?','It depends on your type of hair loss, the strength of your donor area and your goals. A specialist will assess this at your free evaluation and recommend the right option, surgical or not.'],
+  ['How long does recovery take?','Most patients go home the same day and return to light daily activities within a few days. Your specialist will guide you through every stage of aftercare.'],
+  ['Are the results permanent?','Transplanted follicles are taken from areas resistant to hair loss, so results are designed to last. Treatments and products can help protect the rest of your hair.'],
+  ['Do you offer finance or monthly payments?','Yes. Finance options are available, subject to status, so you can spread the cost of your treatment.'],
+  ['How do I book a free evaluation?','Book online or call your nearest clinic. Evaluations are free, with no obligation, and can be done online or in clinic.'],
+];
+const chev = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 8l4 4 4-4" fill="none" stroke="#BC955C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+---
+  <section class="faq" id="faqs" aria-labelledby="faq-t">
+    <div class="wrap faq__in">
+      <div class="faq__head">
+        <p class="kick">FAQs</p>
+        <h2 class="h2" id="faq-t">Frequently asked<br><span class="tt">questions</span></h2>
+      </div>
+      <div class="faq__list">
+        {qa.map(q=>(<details class="qa" name="hfaq"><summary><span>{q[0]}</span><Fragment set:html={chev} /></summary><p>{q[1]}</p></details>))}
+      </div>
+    </div>
+  </section>

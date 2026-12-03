@@ -1,23 +1,38 @@
 ---
-// Vinci Hair Clinic — homepage
+// Vinci Hair Clinic — homepage (Figma: New Website › Website pages)
 import Base from '../layouts/Base.astro';
 import Header from '../components/home/Header.astro';
 import Hero from '../components/home/Hero.astro';
 import Regulators from '../components/home/Regulators.astro';
-import WhyVinci from '../components/home/WhyVinci.astro';
 import Services from '../components/home/Services.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
+import WhyVinci from '../components/home/WhyVinci.astro';
+import Team from '../components/home/Team.astro';
+import Testimonial from '../components/home/Testimonial.astro';
+import Blog from '../components/home/Blog.astro';
+import Faq from '../components/home/Faq.astro';
+import Footer from '../components/home/Footer.astro';
+import AskVinci from '../components/shared/AskVinci.astro';
+import { home } from '../data/ask-vinci';
 import '../styles/home.css';
 import homeJs from '../scripts/home.js?raw';
 ---
-<Base title="Vinci Hair Clinic — Top #1 Clinic in Hair Restoration" description="Over a decade of excellence in the art of hair restoration. Hair transplants, treatments and products across clinics in 13 countries.">
+<Base title="Vinci Hair Clinic — Leading the way in Hair Restoration" description="Over a decade of excellence in the art of hair restoration. Hair transplants, treatments and products across clinics in 13 countries.">
   <Header />
   <main>
     <Hero />
     <div class="page">
       <Regulators />
-      <WhyVinci />
       <Services />
+      <HowItWorks />
+      <WhyVinci />
+      <Team />
+      <Testimonial />
+      <Blog />
+      <Faq />
+      <Footer />
     </div>
   </main>
+  <AskVinci qa={home.qa} fallback={home.fallback} />
   <script is:inline set:html={homeJs}></script>
 </Base>

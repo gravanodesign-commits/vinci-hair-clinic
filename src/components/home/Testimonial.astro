@@ -1,0 +1,45 @@
+---
+// Placeholder stories: replace quotes, names and videos with real, approved patient reviews before launch.
+const stories = [
+  { img:'story-1', name:'James', meta:'FUE hair transplant · London', dur:'1:42',
+    quote:'“From my first consultation to my final check-up, the team made me feel looked after. A year on, I finally recognise myself in the mirror again.”' },
+  { img:'story-2', name:'Patient story 2', meta:'Placeholder', dur:'—', quote:'“Placeholder — replace with a real patient review.”' },
+  { img:'story-3', name:'Patient story 3', meta:'Placeholder', dur:'—', quote:'“Placeholder — replace with a real patient review.”' },
+  { img:'story-4', name:'Patient story 4', meta:'Placeholder', dur:'—', quote:'“Placeholder — replace with a real patient review.”' },
+];
+const star = '<img src="/assets/home/star.svg" width="16" height="16" alt="">';
+const gstar = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="#FBBC05" d="M8 1.2l2 4.3 4.6.5-3.4 3.2.9 4.6L8 11.5l-4.1 2.3.9-4.6L1.4 6l4.6-.5z"/></svg>';
+---
+  <section class="tst" aria-labelledby="tst-t">
+    <div class="wrap tst__in">
+      <div class="tst__hd">
+        <p class="eyebrow">Patient stories</p>
+        <h2 class="h2" id="tst-t">Real patients, real results.<br><span class="tt">Hear it in their own words.</span></h2>
+        <div class="ratings">
+          <a class="rate" href="https://uk.trustpilot.com/review/vincihairclinic.com" target="_blank" rel="noopener"><img src="/assets/home/tp-stars.svg" width="98" height="18" alt="Trustpilot 4.5 stars"><b>4.5 TrustScore</b><span><span class="m-only">· </span>460 reviews</span></a>
+          <i class="rate__div" aria-hidden="true"></i>
+          <span class="rate"><img src="/assets/home/google.svg" width="18" height="18" alt="Google"><span class="gstars m-only" set:html={gstar.repeat(5)}></span><b>97% satisfaction</b><span><span class="m-only">· </span>Google reviews</span></span>
+        </div>
+      </div>
+      <div class="tst__body">
+        <div class="tst__card">
+          <button class="tst__video" type="button" aria-label={`Play ${stories[0].name}'s story`}>
+            {stories.map((s,i)=>(<img class={i===0?'is-on':''} data-i={i} src={`/assets/home/${s.img}.jpg`} alt="" loading="lazy" decoding="async">))}
+            <span class="tst__play"><img src="/assets/home/play.svg" width="24" height="24" alt=""></span>
+            <span class="tst__dur" data-f="dur">{stories[0].dur}</span>
+            <span class="tst__cap"><b data-f="name">{stories[0].name}</b><span data-f="meta">{stories[0].meta}</span></span>
+          </button>
+        </div>
+        <div class="tst__quote">
+          <div class="tst__stars" set:html={star.repeat(5)}></div>
+          <blockquote data-f="quote">{stories[0].quote}</blockquote>
+          <p class="tst__by"><b data-f="name">{stories[0].name}</b><span data-f="meta2">{stories[0].meta} — placeholder, replace with a real review</span></p>
+          <hr>
+          <div class="tst__more" role="tablist" aria-label="More stories">
+            {stories.map((s,i)=>(<button class={`tthumb${i===0?' is-on':''}`} role="tab" aria-selected={i===0?'true':'false'} aria-label={s.name} data-i={i}
+              data-name={s.name} data-meta={s.meta} data-dur={s.dur} data-quote={s.quote}><img src={`/assets/home/${s.img}.jpg`} alt="" loading="lazy" decoding="async"><span><img src="/assets/home/play-sm.svg" width="14" height="14" alt=""></span></button>))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
