@@ -370,13 +370,14 @@
   .h2{font-size:32px}
   .lead{font-size:16px}
   /* hero */
-  .hero{padding-bottom:40px;background:#291a0f}
-  .hero__photo{left:50%;top:0;width:930px;height:620px;transform:translateX(-47%)}
-  .hero__shade{height:620px;background:linear-gradient(rgba(41,26,15,.5),rgba(41,26,15,.62) 30%,rgba(41,26,15,.9) 75%,#291a0f)}
-  .hero__bar{height:64px;padding:12px 16px}
+  .hero{padding-bottom:64px;background:#291a0f}
+  /* Figma 375 frame: photo 894×596 at x-190 y-26.5 — kept centred the same way on wider phones */
+  .hero__photo{left:calc(50% - 377.5px);top:-26.5px;width:894px;height:596px;min-height:0}
+  .hero__shade{height:570px;background:linear-gradient(rgba(41,26,15,.3),rgba(41,26,15,.35) 30%,rgba(41,26,15,.75) 65%,#291a0f)}
+  .hero__bar{height:72px;padding:16px 20px}
   .hero__nav,.hero__phone{display:none}
-  .hero__in{flex-direction:column;align-items:stretch;gap:40px;margin-top:24px}
-  .hero__copy{width:auto;gap:20px}
+  .hero__in{flex-direction:column;align-items:stretch;gap:32px;margin-top:152px}
+  .hero__copy{width:auto;gap:16px}
   .hero h1{font-size:40px;gap:0}
   .hero__desc{display:none}
   .benefits{gap:10px}
