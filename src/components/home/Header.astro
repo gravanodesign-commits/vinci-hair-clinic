@@ -1,0 +1,36 @@
+---
+---
+<header class="header" id="header">
+  <div class="header__bar">
+    <a href="/" class="logo" aria-label="Vinci Hair Clinic — Home"></a>
+
+    <nav class="nav" aria-label="Main">
+      <button class="nav__item" data-menu="hair" aria-expanded="false" aria-controls="mega-hair"><span class="nav__label" data-text="Hair Loss Solutions">Hair Loss Solutions</span><svg class="chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="nav__item" data-menu="clinics" aria-expanded="false" aria-controls="mega-clinics"><span class="nav__label" data-text="Our Clinics">Our Clinics</span><svg class="chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <a class="nav__item" href="/results"><span class="nav__label" data-text="Results">Results</span></a>
+      <button class="nav__item" data-menu="info" aria-expanded="false" aria-controls="mega-info"><span class="nav__label" data-text="Information">Information</span><svg class="chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <a class="nav__item" href="/blog"><span class="nav__label" data-text="Blog">Blog</span></a>
+      <a class="nav__item" href="https://store.vincihairclinic.com/uk" target="_blank" rel="noopener"><span class="nav__label" data-text="Online Store">Online Store</span></a>
+    </nav>
+
+    <div class="header__right">
+      <div class="lang">
+        <button class="lang__btn" id="langBtn" aria-expanded="false" aria-controls="langMenu"><img class="flag" src="/assets/flags/uk.svg" alt="">EN<svg class="chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="dropdown" id="langMenu"><div class="panel" id="langList"></div></div>
+      </div>
+      <a class="btn btn--primary" href="/evaluation">Book an evaluation</a>
+    </div>
+
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+
+  <div class="mega" id="mega-hair" data-mega="hair"></div>
+  <div class="mega" id="mega-clinics" data-mega="clinics"></div>
+  <div class="mega" id="mega-info" data-mega="info"></div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__bar"><a href="/" class="logo" aria-label="Vinci Hair Clinic — Home"></a><button id="closeDrawer" aria-label="Close menu" style="width:40px;height:40px;display:grid;place-items:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="drawer__views" id="views"></div>
+</div>
+
