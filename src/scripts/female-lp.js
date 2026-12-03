@@ -134,3 +134,25 @@ if (counters.length) {
     counters.forEach((el) => io.observe(el));
   }
 }
+
+/* ---------- Whole-page gentle parallax: images drift inside their frames ---------- */
+if (!reduce) {
+  const root = document.querySelector('.flp');
+  const imgs = [...root.querySelectorAll('.imgc img, .tc__media > img, .ba__h img, .team__photo img, .scene > img, .tc__msp img')];
+  root.classList.add('px-on');
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const vh = innerHeight;
+    imgs.forEach((img) => {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      const p = ((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2); // -1 … 1
+      const max = r.height * 0.045; // drift up to ~4.5% of frame height (covered by 1.1 scale)
+      img.style.setProperty('--py', (Math.max(-1, Math.min(1, p)) * -max).toFixed(1) + 'px');
+    });
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+}

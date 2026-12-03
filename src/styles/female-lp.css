@@ -34,6 +34,10 @@
 .flp .btn--sm{height:40px;padding:8px 16px;font-size:14px}
 .flp .btn--full{width:100%}
 
+/* ---------- Scroll parallax (images drift inside their frames) ---------- */
+.imgc img,.tc__media>img,.ba__h img,.team__photo img,.scene>img,.tc__msp img{transform:translate3d(0,var(--py,0px),0) scale(calc(var(--pz,1) * var(--hz,1)));transition:transform .6s var(--ease)}
+.px-on .imgc img,.px-on .tc__media>img,.px-on .ba__h img,.px-on .team__photo img,.px-on .scene>img,.px-on .tc__msp img{--pz:1.1}
+
 /* ---------- Hero ---------- */
 .hero{position:relative;background:var(--primary-dark);color:#fff;overflow:hidden;padding-bottom:120px;z-index:5}
 .hero__photo{position:absolute;left:-95px;top:-33px;width:max(1555px,calc(100% + 95px));height:calc(100% + 66px);min-height:1037px;object-fit:cover;pointer-events:none}
@@ -144,7 +148,7 @@
 .imgc{flex:none;padding:4px;background:#fff;border:.5px solid var(--rail);border-radius:12px;box-shadow:var(--shadow-sm);overflow:hidden}
 .imgc>span{display:block;overflow:hidden;border-radius:8px}
 .imgc img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
-.imgc:hover img,.cause:hover .imgc img{transform:scale(1.06)}
+.imgc:hover img,.cause:hover .imgc img{--hz:1.06}
 .cause .imgc>span{width:96px;height:96px}
 .cause__t{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .cause__t h3{font-size:18px;font-weight:400;line-height:1.4}
@@ -211,7 +215,7 @@
 .tc__in{flex:1;display:flex;flex-direction:column;padding:8px;background:var(--bg-canvas);border:.5px solid var(--rail);border-radius:12px}
 .tc__media{position:relative;height:240px;border-radius:8px;overflow:hidden;background:var(--primary-dark)}
 .tc__media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.tc:hover .tc__media>img{transform:scale(1.04)}
+.tc:hover .tc__media>img{--hz:1.04}
 .tc__media::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(41,26,15,0),rgba(41,26,15,.45))}
 .tc__media .img--msp{width:145.38%;height:115.45%;left:-22.58%;top:-15.64%;inset:auto}
 .tc__msp{position:absolute;inset:-3.33% -22.27% -9.17% -10.81%;overflow:hidden}
@@ -242,7 +246,7 @@
 .ba__in{display:flex;gap:4px;height:380px;border-radius:12px;overflow:hidden}
 .ba__h{position:relative;flex:1;overflow:hidden}
 .ba__h img{position:absolute;transition:transform .6s var(--ease)}
-.ba:hover .ba__h img{transform:scale(1.03)}
+.ba:hover .ba__h img{--hz:1.03}
 .ba__h .tag{position:absolute;z-index:1;left:16px;top:16px;display:flex;align-items:center;gap:8px;padding:4px 12px;border-radius:9999px;background:#fff;font-size:12px}
 .tag i{width:8px;height:8px;border-radius:50%;background:var(--gray-500)}
 .tag--a i{background:var(--primary-pure)}
@@ -265,7 +269,7 @@
 .team__photo{padding:8px;background:#fff;border:.5px solid var(--rail);border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden}
 .team__photo>span{display:block;height:300px;border-radius:12px;overflow:hidden}
 .team__photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.team__photo:hover img{transform:scale(1.04)}
+.team__photo:hover img{--hz:1.04}
 .people{list-style:none;border-top:.5px solid var(--rail)}
 .person{display:flex;align-items:center;gap:20px;padding:20px 0;border-bottom:.5px solid var(--rail)}
 .person .imgc>span{width:64px;height:64px;background:var(--bg-canvas)}
