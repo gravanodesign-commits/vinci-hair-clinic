@@ -160,6 +160,8 @@
 .hiw__hd{display:flex;align-items:flex-end;justify-content:space-between;gap:64px}
 .hiw__hd>div{display:flex;flex-direction:column;gap:16px}
 .hiw__hd>p{width:400px;font-size:16px;color:var(--gray-700)}
+.hiw__pin{display:flex;flex-direction:column}
+.hiw__track{display:none}
 .hiw__steps{display:flex;margin-top:48px;list-style:none}
 .st{flex:1;display:flex;flex-direction:column;gap:8px;padding:20px 32px 0 0;text-align:left;cursor:pointer}
 .st__bar{height:2px;border-radius:4px;background:var(--rail);overflow:hidden;margin-bottom:8px}
@@ -409,9 +411,12 @@
   /* how it works */
   .hiw{padding:64px 0}
   .hiw__hd>p{display:none}
-  .hiw__in{display:flex;flex-direction:column}
-  .stage-wrap{order:2;margin-top:40px}
-  .hiw__steps{order:3;flex-direction:column;margin-top:40px}
+  .hiw{padding-bottom:24px}
+  .hiw__pin{position:sticky;top:max(16px,calc(50dvh - 300px));margin-top:40px;background:#fff;z-index:1}
+  .hiw__track{display:block;height:120vh}
+  .stage-wrap{order:1;margin-top:0}
+  .hiw__steps{order:2;flex-direction:column;margin-top:32px}
+  .st__d{transition:none}
   .stage{height:340px}
   .node,.conn,.dot{display:none}
   .card{left:20px;right:20px;width:auto;top:auto;bottom:20px}

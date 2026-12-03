@@ -6,7 +6,7 @@ const steps = [
     meta:[['Scalp under magnification','Done'],['Hair & health history','Recorded'],['Cost','Free']],
     nodes:[['In clinic','ui-schedule-16.svg'],['30 minutes','ui-schedule-16.svg'],['No obligation','ui-calendar-check-16.svg']] },
   { t:'Find the cause', d:'Where needed, we recommend blood tests to check iron, thyroid, vitamin and hormone levels.',
-    img:'/assets/img/fb920df1143fe4cb6b7c30d0db54baa547a0d9d6.jpg', icon:'ui-science-20.svg', ct:'Finding the cause', cs:'Blood tests, only where needed',
+    img:'/assets/female-lp/treat-msp.jpg', icon:'ui-science-20.svg', ct:'Finding the cause', cs:'Blood tests, only where needed',
     meta:[['Iron & ferritin','Checked'],['Thyroid & vitamins','Checked'],['Hormone levels','Checked']],
     nodes:[['Only if needed','ui-schedule-16.svg'],['Results in days','ui-schedule-16.svg'],['Explained in person','ui-calendar-check-16.svg']] },
   { t:'Your treatment plan', d:'A written plan with a fixed price. If we don’t think treatment will help, we will tell you.',
@@ -22,6 +22,7 @@ const steps = [
       <div><p class="eyebrow">How it works</p><h2 class="h2" id="how-t">From free consultation<br><span>to a plan that fits.</span></h2></div>
       <p>Every step is led by a trichologist and overseen by our medical team, so you always know what comes next.</p>
     </div>
+    <div class="hiw__pin">
     <ol class="hiw__steps" role="tablist" aria-label="Steps">
       {steps.map((s,i)=>(
         <li style="display:contents"><button class={`st${i===0?' is-active':''}`} role="tab" aria-selected={i===0?'true':'false'} data-i={i} type="button">
@@ -49,5 +50,7 @@ const steps = [
         </div>
       ))}
     </div></div>
+    </div>
+    <div class="hiw__track" aria-hidden="true"></div>
   </div>
 </section>

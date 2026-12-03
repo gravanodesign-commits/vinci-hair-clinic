@@ -37,27 +37,46 @@ if (form) {
   });
 }
 
-/* ---------- How it works: auto-advance, hover, tap ---------- */
+/* ---------- How it works: desktop = auto-advance + hover/click; mobile = driven by scroll ---------- */
 const hiw = document.querySelector('[data-hiw]');
 if (hiw) {
   const tabs = [...hiw.querySelectorAll('.st')];
   const scenes = [...hiw.querySelectorAll('.scene')];
+  const pin = hiw.querySelector('.hiw__pin'), track = hiw.querySelector('.hiw__track');
+  const mobile = matchMedia('(max-width:1023px)');
   const DUR = 5000;
-  let i = 0, timer;
-  const go = (n) => {
-    i = (n + tabs.length) % tabs.length;
+  let i = -1, timer, visible = false;
+  const set = (n) => {
+    n = (n + tabs.length) % tabs.length; if (n === i) return; i = n;
     tabs.forEach((t, k) => { t.classList.toggle('is-active', k === i); t.setAttribute('aria-selected', k === i); });
     scenes.forEach((s, k) => { s.classList.toggle('is-active', k === i); s.setAttribute('aria-hidden', k !== i); });
     const bar = tabs[i].querySelector('.st__bar i'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
-    clearTimeout(timer); timer = setTimeout(() => go(i + 1), DUR);
   };
+  const auto = () => { clearTimeout(timer); if (!mobile.matches && visible) timer = setTimeout(() => { set(i + 1); auto(); }, DUR); };
+  const go = (n) => { set(n); auto(); };
+  // mobile: progress through the track while the stage+steps are pinned
+  const fromScroll = () => {
+    if (!mobile.matches) return;
+    const top = parseFloat(getComputedStyle(pin).top) || 0;
+    const p = (top + pin.offsetHeight - track.getBoundingClientRect().top) / track.offsetHeight;
+    set(Math.max(0, Math.min(tabs.length - 1, Math.floor(p * tabs.length))));
+  };
+  let ticking = false;
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; fromScroll(); }); } }, { passive: true });
+  mobile.addEventListener('change', () => { clearTimeout(timer); mobile.matches ? fromScroll() : auto(); });
   hiw.style.setProperty('--dur', DUR / 1000 + 's');
   tabs.forEach((t, k) => {
-    t.addEventListener('click', () => go(k));
-    t.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches && k !== i) go(k); });
+    t.addEventListener('click', () => {
+      if (mobile.matches) { // scroll to the point where step k is active
+        const top = parseFloat(getComputedStyle(pin).top) || 0;
+        const target = scrollY + track.getBoundingClientRect().top - top - pin.offsetHeight + track.offsetHeight * (k + .5) / tabs.length;
+        scrollTo({ top: target, behavior: 'smooth' });
+      } else go(k);
+    });
+    t.addEventListener('mouseenter', () => { if (!mobile.matches && matchMedia('(hover:hover)').matches && k !== i) go(k); });
   });
-  // only run while visible
-  new IntersectionObserver(([en]) => { if (en.isIntersecting) go(i); else clearTimeout(timer); }, { threshold: .25 }).observe(hiw);
+  set(0);
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; visible ? auto() : clearTimeout(timer); }, { threshold: .25 }).observe(hiw);
 }
 
 /* ---------- Ask Vinci ---------- */
