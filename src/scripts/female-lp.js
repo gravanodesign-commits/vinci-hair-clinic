@@ -99,3 +99,38 @@ if (av) {
     ask(q, 'Thinking…', 'Thanks for your question. A trichologist can answer this properly at your free consultation — book using the form on this page or call 020 7486 2331.');
   });
 }
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Hero parallax: photo moves slower than the page, overlay darkens ---------- */
+const hero = document.querySelector('.hero');
+const photo = hero && hero.querySelector('.hero__photo');
+if (hero && photo && !reduce) {
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const h = hero.offsetHeight, y = Math.min(window.scrollY, h);
+    photo.style.transform = `translate3d(0, ${y * 0.15}px, 0)`;
+    hero.style.setProperty('--dk', (y / h * 0.35).toFixed(3));
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+}
+
+/* ---------- Trust bar: numbers count up once when visible ---------- */
+const counters = [...document.querySelectorAll('[data-count]')];
+if (counters.length) {
+  const parse = (str) => { const m = str.match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/); if (!m) return null; const raw = m[2]; return { pre: m[1], end: parseFloat(raw.replace(/,/g, '')), dec: (raw.split('.')[1] || '').length, comma: raw.includes(','), suf: m[3] }; };
+  const fmt = (n, p) => { let s = n.toFixed(p.dec); if (p.comma) s = Number(s).toLocaleString('en-GB', { minimumFractionDigits: p.dec, maximumFractionDigits: p.dec }); return p.pre + s + p.suf; };
+  const run = (el) => {
+    const p = parse(el.dataset.count); if (!p) return;
+    el.style.minWidth = el.getBoundingClientRect().width + 'px';
+    const t0 = performance.now(), D = 1400;
+    const step = (t) => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(p.end * e, p); if (k < 1) requestAnimationFrame(step); else el.textContent = el.dataset.count; };
+    el.textContent = fmt(0, p); requestAnimationFrame(step);
+  };
+  if (reduce) { /* leave final values */ } else {
+    const io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { io.unobserve(en.target); run(en.target); } }), { threshold: 0.6 });
+    counters.forEach((el) => io.observe(el));
+  }
+}
