@@ -1,0 +1,31 @@
+---
+import LeadForm from './LeadForm.astro';
+const A = '/assets/female-lp';
+---
+<section class="hero" id="top" aria-label="Introduction">
+  <img class="hero__photo" src={`${A}/hero-photo.jpg`} alt="" fetchpriority="high">
+  <div class="hero__shade"></div>
+  <header class="hero__bar">
+    <a href="/" class="hero__logo" aria-label="Vinci Hair Clinic — Home"></a>
+    <nav class="hero__nav" aria-label="On this page">
+      <a href="#why">Why it happens</a><a href="#how">How it works</a><a href="#treatments">Treatments</a><a href="#results">Results</a><a href="#team">Care team</a><a href="#faqs">FAQs</a>
+    </nav>
+    <div class="hero__right">
+      <a class="hero__phone" href="tel:+442074862331">020 7486 2331</a>
+      <a class="btn btn--sm" href="#consultation">Free consultation</a>
+    </div>
+  </header>
+  <div class="wrap hero__in">
+    <div class="hero__copy">
+      <span class="pill"><i></i>Female hair loss · UK &amp; Ireland</span>
+      <h1><span>Hair Transplants <em>&amp;</em></span><span>Hair Loss Treatment</span><span><em>For</em> Women.</span></h1>
+      <p class="hero__desc">Thinning, shedding or a widening parting usually has a reason. Our trichologists find it, then recommend what will work for you, from a hair transplant to medical treatment. Come with your concerns. We’ll come with the answers.</p>
+      <ul class="benefits">
+        <li><img src={`${A}/check-white-20.svg`} width="20" height="20" alt="">Free consultation with a trichologist</li>
+        <li><img src={`${A}/check-white-20.svg`} width="20" height="20" alt="">Scalp analysis, plus blood tests where needed</li>
+        <li><img src={`${A}/check-white-20.svg`} width="20" height="20" alt=""><span>0% finance available, <a class="u" href="/finance">subject to status</a></span></li>
+      </ul>
+    </div>
+    <div id="consultation"><LeadForm /></div>
+  </div>
+</section>

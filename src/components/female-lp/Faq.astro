@@ -1,0 +1,30 @@
+---
+const A = '/assets/female-lp';
+const qa = [
+  ['Is the consultation really free?','Yes. There is no charge and no obligation. Blood tests, if recommended, are charged separately at £[PRICE].'],
+  ['How much does treatment cost?','It depends on the cause and the treatment. Medical treatments start from £[PRICE] and hair transplants from £[PRICE]. You get a fixed written quote after your consultation, with 0% finance available subject to status.'],
+  ['How soon will I see results?','Medical treatments: usually after 3–4 months. Hair transplant: new growth from around 3–4 months, with the final result at 12–18 months.'],
+  ['Do the injections hurt?','Most women feel mild discomfort. We use a numbing cream, and a session takes under an hour.'],
+  ['Will I need to shave my head for a transplant?','Usually not. For women we can often take donor hair from a small area hidden under longer hair. We will confirm this at consultation.'],
+  ['Is a transplant permanent?','Transplanted follicles are taken from areas less affected by hair loss and usually last. Your surrounding hair can keep thinning, so many women continue medical treatment afterwards.'],
+];
+---
+<section class="sec faq" id="faqs" aria-labelledby="faq-t">
+  <i class="mk mk--l"></i><i class="mk mk--r"></i>
+  <div class="wrap faq__in">
+    <div class="faq__hd">
+      <p class="eyebrow">FAQs</p>
+      <h2 class="h2" id="faq-t">Questions women ask us.<br><span>Straight answers, first.</span></h2>
+      <p class="lead">Still unsure? Ask a trichologist at your free consultation.</p>
+      <a class="btn" href="#consultation">Book a free consultation</a>
+    </div>
+    <div class="faq__list">
+      {qa.map(([q,a],i)=>(
+        <details class="qa" open={i===0} name="faq">
+          <summary><span>{q}</span><img class="ic-add" src={`${A}/ui-add-20.svg`} alt=""><img class="ic-rm" src={`${A}/ui-remove-20.svg`} alt=""></summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

@@ -13,3 +13,12 @@ npm run dev      # http://localhost:4321
 - `public/assets/` — fonts, images, icons, logos (served as-is at `/assets/...`)
 
 Note: Myriad Pro is self-hosted in `public/assets/fonts` — confirm the web licence before launch.
+
+## Pages
+- `/` — homepage (`src/pages/index.astro`, sections in `src/components/home/`)
+- `/female-hair-loss` — Female Hair Loss LP (`src/pages/female-hair-loss.astro`, sections in `src/components/female-lp/`, styles `src/styles/female-lp.css`, behaviour `src/scripts/female-lp.js`)
+
+## To wire up before launch (female LP)
+- Lead form submit → CRM/endpoint (`TODO` in `src/scripts/female-lp.js`)
+- Ask Vinci free-text questions → real assistant API (preset chips work offline)
+- Placeholders still in copy: GMC/NMC numbers, Head Nurse & Trichologist names/photos, blood test price, FAQ prices

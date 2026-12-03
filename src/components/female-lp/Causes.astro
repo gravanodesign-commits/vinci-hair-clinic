@@ -1,0 +1,29 @@
+---
+const A = '/assets/female-lp';
+const causes = [
+  ['Female pattern hair loss','Gradual thinning on top with a widening parting, often linked to genetics and hormones. The most common cause in women.','cause-fphl.jpg'],
+  ['Excessive shedding','More hair in the brush or shower, often months after stress, illness, childbirth or a change in diet or medication.','cause-shedding.jpg'],
+  ['Hairline and traction loss','Thinning at the temples or edges from tight styles, extensions or chemical treatments.','cause-hairline.jpg'],
+  ['Thin or over-plucked brows','Brows that have not grown back after years of plucking, or that thin with age.','cause-brows.jpg'],
+];
+---
+<section class="sec causes" id="why" aria-labelledby="why-t">
+  <i class="mk mk--l"></i><i class="mk mk--r"></i>
+  <div class="wrap causes__in">
+    <div class="causes__hd">
+      <p class="eyebrow">Why it happens</p>
+      <h2 class="h2" id="why-t">Why women lose hair.<br><span>Every cause, its own plan.</span></h2>
+      <p class="lead">Hair loss in women is rarely just genetics. Hormones, stress, styling and nutrition all play a part, which is why we start by finding the cause.</p>
+      <a class="btn" href="#consultation">Find my cause</a>
+    </div>
+    <ol class="causes__list">
+      {causes.map(([t,d,img],i)=>(
+        <li class="cause">
+          <span class="imgc"><span><img src={`${A}/${img}`} alt="" loading="lazy"></span></span>
+          <div class="cause__t"><h3>{t}</h3><p>{d}</p></div>
+          <span class="cause__n">{String(i+1).padStart(2,'0')}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

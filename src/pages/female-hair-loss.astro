@@ -1,0 +1,33 @@
+---
+// Female Hair Loss landing page (UK) — Figma: Vinci Hair Clinic — Landing Pages / Female Hair Loss
+import Base from '../layouts/Base.astro';
+import Hero from '../components/female-lp/Hero.astro';
+import TrustBar from '../components/female-lp/TrustBar.astro';
+import Causes from '../components/female-lp/Causes.astro';
+import HowItWorks from '../components/female-lp/HowItWorks.astro';
+import Treatments from '../components/female-lp/Treatments.astro';
+import Results from '../components/female-lp/Results.astro';
+import CareTeam from '../components/female-lp/CareTeam.astro';
+import Faq from '../components/female-lp/Faq.astro';
+import Clinics from '../components/female-lp/Clinics.astro';
+import Footer from '../components/female-lp/Footer.astro';
+import AskVinci from '../components/female-lp/AskVinci.astro';
+import '../styles/female-lp.css';
+---
+<Base title="Female Hair Loss Treatment & Hair Transplants for Women | Vinci Hair Clinic UK" description="Thinning, shedding or a widening parting? Free consultation with a trichologist, scalp analysis and a fixed-price plan — hair transplants, medical treatment and scalp micropigmentation in London, Manchester and across the UK & Ireland.">
+  <link slot="head" rel="preload" as="image" href="/assets/female-lp/hero-photo.jpg">
+  <main class="flp">
+    <Hero />
+    <TrustBar />
+    <Causes />
+    <HowItWorks />
+    <Treatments />
+    <Results />
+    <CareTeam />
+    <Faq />
+    <Clinics />
+    <Footer />
+  </main>
+  <AskVinci />
+  <script src="../scripts/female-lp.js"></script>
+</Base>

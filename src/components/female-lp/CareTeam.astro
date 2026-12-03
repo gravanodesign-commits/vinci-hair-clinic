@@ -1,0 +1,38 @@
+---
+const A = '/assets/female-lp';
+const people = [
+  { n:'Dr Amoha Bhattia', r:'Medical Director UK & Ireland', b:'GMC [NUMBER]', img:'dr-amoha.jpg' },
+  { n:'[Name]', r:'Head Nurse', b:'NMC [PIN]' },
+  { n:'[Name]', r:'Trichologist', b:'[QUALIFICATION]' },
+];
+---
+<section class="sec team" id="team" aria-labelledby="team-t">
+  <i class="mk mk--l"></i><i class="mk mk--r"></i>
+  <div class="wrap team__in">
+    <div class="team__l">
+      <div class="team__hd">
+        <p class="eyebrow">Your care team</p>
+        <h2 class="h2" id="team-t">Who will look after you.<br><span>Doctors, nurses and trichologists.</span></h2>
+        <p class="lead">Every plan is overseen by our medical team. Procedures are carried out by GMC-registered doctors with qualified nurses.</p>
+      </div>
+      <div class="team__photo"><span><img src={`${A}/team.jpg`} alt="The Vinci Hair Clinic London team" loading="lazy"></span></div>
+      <ul class="people">
+        {people.map(p=>(
+          <li class="person">
+            <span class="imgc"><span>{p.img && <img src={`${A}/${p.img}`} alt="" loading="lazy">}</span></span>
+            <span class="person__t"><b>{p.n}</b><small>{p.r}</small></span>
+            <span class="badge">{p.b}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <aside class="suit"><div class="suit__in">
+      <h3>Is it right for you?</h3>
+      <p>Treatment is for adults aged 18 and over.</p>
+      <p>Hair transplants are surgery: side effects can include swelling, temporary shedding, numbness and, rarely, infection.</p>
+      <p>Some women are not suitable for a transplant because their donor hair is also thinning.</p>
+      <p>We will explain your risks and options at consultation, and you will always have time to think before you book.</p>
+      <a class="btn" href="#consultation">Book a free consultation</a>
+    </div></aside>
+  </div>
+</section>

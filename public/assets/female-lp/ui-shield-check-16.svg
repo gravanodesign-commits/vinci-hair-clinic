@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon/ui/shield-check">
+<path id="Vector" d="M13.328 8.672C13.328 12 11 13.672 8.224 14.64C8.08 14.688 7.92 14.68 7.776 14.632C5 13.672 2.664 12 2.664 8.672V4C2.664 3.824 2.736 3.656 2.856 3.528C2.984 3.408 3.152 3.336 3.328 3.336C4.664 3.336 6.328 2.536 7.488 1.52C7.632 1.4 7.808 1.336 8 1.336C8.184 1.336 8.36 1.4 8.504 1.52C9.672 2.544 11.328 3.336 12.664 3.336C12.84 3.336 13.008 3.408 13.136 3.528C13.264 3.656 13.328 3.824 13.328 4V8.672Z" fill="#F0E4D0" stroke-linecap="round" stroke-linejoin="round" stroke="#BC955C"/>
+<path id="Vector_2" d="M6 8L7.336 9.328L10 6.664" stroke-linecap="round" stroke-linejoin="round" stroke="#BC955C"/>
+</g>
+</svg>

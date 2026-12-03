@@ -1,0 +1,42 @@
+---
+const A = '/assets/female-lp';
+const people = [
+  { n:'Anna, 41', s:' · FUE hair transplant · 1,270 grafts', m:'London · 7 months after', c:'Hair Transplant', img:'res-anna.jpg', t:'-18.75%' },
+  { n:'Beth, 30', s:' · FUE hair transplant · 1,900 grafts', m:'London · 12 months after', c:'Hair Transplant', img:'res-beth.jpg', t:'-12.5%' },
+  { n:'Charlotte', s:' · Female hairline transplant', m:'Hairline and temples', c:'Hair Transplant', before:'res-charlotte-before.jpg', after:'res-charlotte-after.jpg' },
+  { n:'Mary', s:' · PRP therapy course', m:'Non-surgical · thinning at the temples', c:'Medical Treatment', img:'res-mary.jpg', t:'-15.63%' },
+];
+---
+<section class="sec results" id="results" aria-labelledby="res-t">
+  <i class="mk mk--l"></i><i class="mk mk--r"></i>
+  <div class="wrap">
+    <p class="eyebrow">Results</p>
+    <h2 class="h2" id="res-t" style="margin-top:16px">Real patient results.<br><span>Women treated in our clinics.</span></h2>
+    <div class="results__list">
+      <figure class="res">
+        <div class="ba"><div class="ba__in">
+          <div class="ba__h"><img class="cover" src={`${A}/res-msp-before.jpg`} alt="Before scalp micropigmentation, side view" loading="lazy"><span class="tag"><i></i>Before</span></div>
+          <div class="ba__h"><img class="cover" src={`${A}/res-msp-after.jpg`} alt="After scalp micropigmentation, side view" loading="lazy"><span class="tag tag--a"><i></i>After</span></div>
+        </div></div>
+        <figcaption class="cap"><span><b>Scalp micropigmentation · Temples and hairline</b><small>Non-surgical · softens the contrast where hair is thinning</small></span><em>Micropigmentation</em></figcaption>
+      </figure>
+      <div class="res__grid">
+        {people.map(p=>(
+          <figure class="res">
+            <div class="ba"><div class="ba__in">
+              {p.img ? (<>
+                <div class="ba__h"><img class="split-img" style={`--t:${p.t}`} src={`${A}/${p.img}`} alt={`${p.n} before treatment`} loading="lazy"><span class="tag"><i></i>Before</span></div>
+                <div class="ba__h"><img class="split-img" style={`--t:${p.t}`} src={`${A}/${p.img}`} alt={`${p.n} after treatment`} loading="lazy"><span class="tag tag--a"><i></i>After</span></div>
+              </>) : (<>
+                <div class="ba__h"><img style="height:100%;width:192.31%;left:-46.15%;top:0" src={`${A}/${p.before}`} alt={`${p.n} before treatment`} loading="lazy"><span class="tag"><i></i>Before</span></div>
+                <div class="ba__h"><img style="width:100%;height:104.17%;left:0;top:-2.08%" src={`${A}/${p.after}`} alt={`${p.n} after treatment`} loading="lazy"><span class="tag tag--a"><i></i>After</span></div>
+              </>)}
+            </div></div>
+            <figcaption class="cap"><span><b>{p.n}{p.s}</b><small>{p.m}</small></span><em>{p.c}</em></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+    <p class="results__note">Photos shared with patients’ written consent and not retouched. Individual results vary.</p>
+  </div>
+</section>

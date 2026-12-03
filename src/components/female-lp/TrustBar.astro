@@ -1,0 +1,46 @@
+---
+const A = '/assets/female-lp';
+const stars = Array(5).fill(0);
+const items = [
+  { v: '4.8', l: 'Google · 4,000+ reviews', g: true },
+  { v: '4.5', l: 'Trustpilot · 460 reviews', tp: true },
+  { v: '100,000+', l: 'clients treated' },
+  { v: 'Since 2006', l: 'Harley Street, London' },
+  { v: '33 clinics', l: 'in 8 countries' },
+];
+---
+<section class="sec trust" aria-label="Ratings and accreditation">
+  <i class="mk mk--l"></i><i class="mk mk--r"></i>
+  <div class="wrap trust__in">
+    <div class="tb tb--cqc"><p>Registered and regulated by</p><div><img src={`${A}/cqc-logo.png`} width="104" height="33" alt="Care Quality Commission"><span>Rated Good</span></div></div>
+    {items.map((it) => (<>
+      <span class="vdiv"></span>
+      <div class="tb">
+        <div class="tb__v">
+          {it.g && <img src={`${A}/google-logo.svg`} width="20" height="20" alt="Google">}
+          {it.tp && <img src={`${A}/trustpilot-stars.svg`} width="109" height="20" alt="Trustpilot stars">}
+          <span class="trim">{it.v}</span>
+          {it.g && <span class="stars">{stars.map(()=> <img src={`${A}/star-16.svg`} width="16" height="16" alt="">)}</span>}
+        </div>
+        <span class="tb__l">{it.l}</span>
+      </div>
+    </>))}
+    <div class="trust__m" aria-hidden="true"><div class="trust__track">
+      {[0,1].map(() => (<div class="trust__set">
+        {items.map((it, i) => (<>
+          {i>0 && <span class="vdiv"></span>}
+          <div class="tb">
+            <div class="tb__v">
+              {it.g && <img src={`${A}/google-logo.svg`} width="20" height="20" alt="">}
+              {it.tp && <img src={`${A}/trustpilot-stars.svg`} width="109" height="20" alt="">}
+              <span class="trim">{it.v}</span>
+              {it.g && <span class="stars">{stars.map(()=> <img src={`${A}/star-16.svg`} width="16" height="16" alt="">)}</span>}
+            </div>
+            <span class="tb__l">{it.l}</span>
+          </div>
+        </>))}
+        <span class="vdiv"></span>
+      </div>))}
+    </div></div>
+  </div>
+</section>

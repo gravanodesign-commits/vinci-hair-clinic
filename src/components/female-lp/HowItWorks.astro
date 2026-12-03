@@ -1,0 +1,53 @@
+---
+const A = '/assets/female-lp';
+const steps = [
+  { t:'Free consultation', d:'Meet a trichologist in clinic. We look at your scalp under magnification and talk through your history.',
+    img:'/assets/img/ebb3684bb2db1911cb23045198bbfc219b3ac83a.jpg', icon:'ui-calendar-check-20.svg', ct:'Free consultation', cs:'Trichologist · In clinic · 30 min',
+    meta:[['Scalp under magnification','Done'],['Hair & health history','Recorded'],['Cost','Free']],
+    nodes:[['In clinic','ui-schedule-16.svg'],['30 minutes','ui-schedule-16.svg'],['No obligation','ui-calendar-check-16.svg']] },
+  { t:'Find the cause', d:'Where needed, we recommend blood tests to check iron, thyroid, vitamin and hormone levels.',
+    img:'/assets/img/fb920df1143fe4cb6b7c30d0db54baa547a0d9d6.jpg', icon:'ui-science-20.svg', ct:'Finding the cause', cs:'Blood tests, only where needed',
+    meta:[['Iron & ferritin','Checked'],['Thyroid & vitamins','Checked'],['Hormone levels','Checked']],
+    nodes:[['Only if needed','ui-schedule-16.svg'],['Results in days','ui-schedule-16.svg'],['Explained in person','ui-calendar-check-16.svg']] },
+  { t:'Your treatment plan', d:'A written plan with a fixed price. If we don’t think treatment will help, we will tell you.',
+    img:'/assets/img/2391db71a925963052d0d19e050af65ee7697204.jpg', icon:'ui-check-circle-20.svg', ct:'Your treatment plan', cs:'Written plan · Fixed price',
+    meta:[['Recommended','Treatment for your cause'],['Price','Fixed, in writing'],['Finance','0% available*']],
+    nodes:[['Fixed price','ui-schedule-16.svg'],['0% finance','ui-schedule-16.svg'],['Time to decide','ui-calendar-check-16.svg']] },
+];
+---
+<section class="sec hiw" id="how" aria-labelledby="how-t" data-hiw>
+  <i class="mk mk--l"></i><i class="mk mk--r"></i>
+  <div class="wrap hiw__in">
+    <div class="hiw__hd">
+      <div><p class="eyebrow">How it works</p><h2 class="h2" id="how-t">From free consultation<br><span>to a plan that fits.</span></h2></div>
+      <p>Every step is led by a trichologist and overseen by our medical team, so you always know what comes next.</p>
+    </div>
+    <ol class="hiw__steps" role="tablist" aria-label="Steps">
+      {steps.map((s,i)=>(
+        <li style="display:contents"><button class={`st${i===0?' is-active':''}`} role="tab" aria-selected={i===0?'true':'false'} data-i={i} type="button">
+          <span class="st__bar"><i></i></span>
+          <span class="st__head"><span class="st__n">{String(i+1).padStart(2,'0')}</span> <span class="st__t">{s.t}</span></span>
+          <span class="st__d">{s.d}</span>
+        </button></li>
+      ))}
+    </ol>
+    <div class="stage-wrap"><div class="stage">
+      {steps.map((s,i)=>(
+        <div class={`scene${i===0?' is-active':''}`} data-i={i} aria-hidden={i===0?'false':'true'}>
+          <img src={s.img} alt="" loading={i===0?'eager':'lazy'}>
+          <div class="scene__ui">
+            <span class="conn conn--l"></span><span class="conn conn--r"></span><span class="conn conn--r2"></span>
+            <span class="node node--l"><img src={`${A}/${s.nodes[0][1]}`} width="16" height="16" alt="">{s.nodes[0][0]}</span>
+            <span class="node node--r"><img src={`${A}/${s.nodes[1][1]}`} width="16" height="16" alt="">{s.nodes[1][0]}</span>
+            <span class="node node--r node--r2"><img src={`${A}/${s.nodes[2][1]}`} width="16" height="16" alt="">{s.nodes[2][0]}</span>
+            <div class="card">
+              <div class="card__hd"><span class="ib"><img src={`${A}/${s.icon}`} alt=""></span><span class="card__t"><b>{s.ct}</b><small>{s.cs}</small></span><span class="ok"><img src={`${A}/check-white-16.svg`} alt=""></span></div>
+              <div class="card__meta">{s.meta.map(([k,v])=> <div><span>{k}</span>{v}</div>)}</div>
+            </div>
+            <span class="dot dot--l"></span><span class="dot dot--r"></span><span class="dot dot--r2"></span>
+          </div>
+        </div>
+      ))}
+    </div></div>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+---
+const A = '/assets/female-lp';
+const cities = ['London','Manchester','Birmingham','Bristol','Newcastle','Glasgow','Belfast','Dublin'];
+---
+<section class="sec clinics" id="clinics" aria-labelledby="cl-t">
+  <i class="mk mk--l"></i><i class="mk mk--r"></i>
+  <div class="wrap clinics__in">
+    <div class="clinics__c">
+      <p class="eyebrow">Clinics</p>
+      <h2 class="h2" id="cl-t">Clinics across the UK &amp; Ireland.<br><span>Surgery in London and Manchester.</span></h2>
+      <p class="lead">Surgical centres in London (Harley Street) and Manchester. Consultations also in Birmingham, Bristol, Newcastle, Glasgow, Belfast and Dublin.</p>
+      <ul class="cities">{cities.map(c=> <li><img src={`${A}/ui-location-16.svg`} width="16" height="16" alt="">{c}</li>)}</ul>
+      <div class="clinics__acts"><a class="btn" href="#consultation">Book a free consultation</a><a href="tel:+442074862331">or call 020 7486 2331</a></div>
+    </div>
+    <div class="clinics__ph">
+      <figure><span class="imgc"><span><img src={`${A}/clinic-london.jpg`} alt="Harley Street sign, London" style="object-position:0 50%" loading="lazy"></span></span><figcaption>London · Harley Street</figcaption></figure>
+      <figure><span class="imgc"><span><img src={`${A}/clinic-manchester.jpg`} alt="Vinci clinic building on Ann Street, Manchester" style="object-position:72% 50%" loading="lazy"></span></span><figcaption>Manchester · Ann Street</figcaption></figure>
+    </div>
+  </div>
+</section>
