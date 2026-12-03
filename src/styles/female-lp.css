@@ -1,11 +1,11 @@
 /* ============ Female Hair Loss LP (UK) — from Figma "Vinci Female Hair Loss LP (UK)" ============ */
-.flp{
+.flp,.av{
   --bg-subtle:#FAF7F2; --bg-warm:#F1E9DD; --palest:#FBF0E4; --error:#E84747; --text-primary:var(--primary-dark);
   --shadow-sm:0 1px 3px rgba(0,0,0,.06); --shadow-xl:0 20px 40px -4px rgba(0,0,0,.16);
   --pad:112px; --rail-x:calc(50% - min(608px,50% - var(--pad)) - 32px);
   --a:.2s var(--ease); --rail:rgba(217,217,217,.45); --rail-mark:#C9C9C9;
-  position:relative;background:#fff;color:var(--black);overflow-x:clip
 }
+.flp{position:relative;background:#fff;color:var(--black);overflow-x:clip}
 .flp .wrap{width:min(1216px,100% - 2*var(--pad));margin-inline:auto}
 .flp .trim{text-box:trim-both cap alphabetic}
 .flp p{line-height:1.4}
@@ -365,7 +365,7 @@
 
 /* =================== Mobile (≤ 1023px; designed at 375) =================== */
 @media (max-width:1023px){
-  .flp{--pad:16px}
+  .flp,.av{--pad:16px}
   .flp::before,.flp::after,.sec>.mk{display:none}
   .h2{font-size:32px}
   .lead{font-size:16px}
