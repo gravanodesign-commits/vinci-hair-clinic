@@ -3,7 +3,7 @@
   --bg-subtle:#FAF7F2; --bg-warm:#F1E9DD; --palest:#FBF0E4; --error:#E84747; --text-primary:var(--primary-dark);
   --shadow-sm:0 1px 3px rgba(0,0,0,.06); --shadow-xl:0 20px 40px -4px rgba(0,0,0,.16);
   --pad:112px; --rail-x:calc(50% - min(608px,50% - var(--pad)) - 32px);
-  --a:.2s var(--ease);
+  --a:.2s var(--ease); --rail:rgba(217,217,217,.45); --rail-mark:#C9C9C9;
   position:relative;background:#fff;color:var(--black);overflow-x:clip
 }
 .flp .wrap{width:min(1216px,100% - 2*var(--pad));margin-inline:auto}
@@ -11,11 +11,11 @@
 .flp p{line-height:1.4}
 .flp img{max-width:none}
 /* craft rails */
-.flp::before,.flp::after{content:"";position:absolute;top:0;bottom:0;border-left:.5px solid var(--gray-200);z-index:4;pointer-events:none}
+.flp::before,.flp::after{content:"";position:absolute;top:0;bottom:0;border-left:.5px solid var(--rail);z-index:4;pointer-events:none}
 .flp::before{left:var(--rail-x)}
 .flp::after{right:var(--rail-x)}
-.sec{position:relative;border-top:.5px solid var(--gray-200)}
-.sec>.mk{position:absolute;top:-4.5px;width:9px;height:9px;z-index:5;pointer-events:none;background:linear-gradient(var(--gray-500),var(--gray-500)) center/9px 1px no-repeat,linear-gradient(var(--gray-500),var(--gray-500)) center/1px 9px no-repeat}
+.sec{position:relative;border-top:.5px solid var(--rail)}
+.sec>.mk{position:absolute;top:-4.5px;width:9px;height:9px;z-index:5;pointer-events:none;background:linear-gradient(var(--rail-mark),var(--rail-mark)) center/9px 1px no-repeat,linear-gradient(var(--rail-mark),var(--rail-mark)) center/1px 9px no-repeat}
 .sec>.mk--l{left:calc(var(--rail-x) - 4.5px)}
 .sec>.mk--r{right:calc(var(--rail-x) - 4.5px)}
 
