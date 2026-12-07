@@ -1,0 +1,46 @@
+---
+const A = '/assets/home';
+const cols = [
+  ['Hair loss solutions', [['Male hair loss', '/male-hair-loss'], ['Female hair loss', '/female-hair-loss'], ['Hair transplant', '/hair-transplant'], ['Beard transplant', '/beard-transplant'], ['Eyebrow transplant', '/eyebrow-transplant'], ['Mesotherapy treatment', '/mesotherapy'], ['Platelet-rich plasma (PRP)', '/prp'], ['Micro scalp pigmentation', '/micro-scalp-pigmentation'], ['Laser cap', '/laser-cap'], ['Hair growth products', '/hair-growth-products']]],
+  ['Our clinics', [['United Kingdom', '/clinics/uk'], ['Europe', '/clinics/europe'], ['South America', '/clinics/south-america'], ['Africa', '/clinics/africa'], ['Middle East', '/clinics/middle-east'], ['North America', '/clinics/north-america']]],
+  ['Information', [['Results', '/results'], ['Why choose Vinci', '/why-choose-vinci'], ['Finance', '/finance'], ['Team members', '/team-members'], ['Vinci Academy', '/academy'], ['Blog', '/blog']]],
+  ['Help', [['FAQs', '/faqs'], ['Contact us', '/contact'], ['Book an evaluation', '/evaluation'], ['Online store', 'https://store.vincihairclinic.com/uk'], ['Vinci Franchise', '/franchise']]],
+];
+const social = [['Instagram', 'so-instagram.svg', 'https://www.instagram.com/vincihairclinic/'], ['Facebook', 'so-facebook.svg', 'https://www.facebook.com/vincihairclinic/'], ['YouTube', 'so-youtube.svg', 'https://www.youtube.com/@vincihairclinic'], ['TikTok', 'so-tiktok.svg', 'https://www.tiktok.com/@vincihairclinic']];
+---
+<footer class="foot sec bg-canvas">
+  <span class="mk mk--l"></span><span class="mk mk--r"></span>
+  <div class="wrap">
+    <div class="foot__cta">
+      <div class="head">
+        <p class="eyebrow">Start your journey</p>
+        <h2 class="h2">Ready for your new hairline? <span>Book a free evaluation today.</span></h2>
+      </div>
+      <div class="foot__acts">
+        <a class="btn btn--outline btn--lg" href="/evaluation">Get a quote</a>
+        <a class="btn btn--primary btn--lg" href="/evaluation">Book a free evaluation</a>
+      </div>
+    </div>
+    <hr>
+    <div class="foot__cols">
+      <div class="foot__brand">
+        <img src={`${A}/logo-brown.svg`} width="146" height="56" alt="Vinci Hair Clinic">
+        <p>Specialist hair restoration since 2006. Hair transplants, treatments and products across clinics in 13 countries.</p>
+        <div class="social">{social.map(([n, ic, h]) => <a href={h} target="_blank" rel="noopener" aria-label={n}><img src={`${A}/${ic}`} alt=""></a>)}</div>
+      </div>
+      <div class="foot__links">
+        {cols.map(([h, links]) => (
+          <nav class="foot__col" aria-label={h}><h4>{h}</h4><ul>{links.map(([l, href]) => <li><a href={href}>{l}</a></li>)}</ul></nav>
+        ))}
+      </div>
+    </div>
+    <hr>
+    <div class="foot__bottom">
+      <p>© 2026 Vinci Hair Clinic. All rights reserved.</p>
+      <div class="foot__legal">
+        <a href="/privacy">Privacy policy</a><a href="/cookies">Cookie policy</a><a href="/terms">Terms &amp; conditions</a><a href="/sitemap">Sitemap</a>
+        <span class="lang-pill"><img src="/assets/flags/uk.svg" alt="">English</span>
+      </div>
+    </div>
+  </div>
+</footer>

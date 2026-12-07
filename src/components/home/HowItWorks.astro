@@ -1,0 +1,58 @@
+---
+const A = '/assets/home', I = '/assets/icons';
+// Step 1 card is from Figma; steps 2–4 follow the same card pattern (copy to be confirmed).
+const steps = [
+  { t: 'Free evaluation', d: 'Online or in clinic, a specialist assesses your hair loss and goals.',
+    card: { icon: `${A}/ic-clipboard.svg`, t: 'Free evaluation', s: 'With a hair restoration specialist', rows: [['Hair loss assessment', 'Done'], ['Photos reviewed', 'Done'], ['Specialist call', 'Thu · 10:30']] },
+    nodes: [['Online or in clinic', 'l', 53], ['30 minutes', 'l', 109], ['No obligation', 'r', 81]] },
+  { t: 'Your personalised plan', d: 'A hairline design, graft estimate and clear quote, made for you.',
+    card: { icon: `${I}/svc-sparkles.svg`, t: 'Your personalised plan', s: 'Prepared by your specialist', rows: [['Hairline design', 'Ready'], ['Graft estimate', '3,200 grafts'], ['Quote', 'Fixed price']] },
+    nodes: [['Made for you', 'l', 53], ['Clear pricing', 'l', 109], ['Finance available', 'r', 81]] },
+  { t: 'Procedure day', d: 'Led by specialist surgeons, under local anaesthetic, home the same day.',
+    card: { icon: `${A}/ic-stethoscope.svg`, t: 'Procedure day', s: 'With your specialist surgeon', rows: [['Local anaesthetic', 'Yes'], ['Procedure', '1 day'], ['Home', 'Same day']] },
+    nodes: [['Specialist surgeons', 'l', 53], ['Local anaesthetic', 'l', 109], ['Home the same day', 'r', 81]] },
+  { t: 'Aftercare & results', d: 'Follow-ups at every stage, until you see your final results.',
+    card: { icon: `${A}/ic-shield-check.svg`, t: 'Aftercare & results', s: 'Lifetime aftercare', rows: [['First check-up', 'Done'], ['6-month review', 'Booked'], ['Final results', '12 months']] },
+    nodes: [['Lifetime aftercare', 'l', 53], ['Regular follow-ups', 'l', 109], ['Final results', 'r', 81]] },
+];
+const s0 = steps[0];
+---
+<section class="hiw sec bg-base pad" id="how-it-works" aria-labelledby="hiw-t">
+  <span class="mk mk--l"></span><span class="mk mk--r"></span>
+  <div class="wrap" style="display:flex;flex-direction:column">
+    <div class="hiw__hd">
+      <div class="head">
+        <p class="eyebrow">How it works</p>
+        <h2 class="h2" id="hiw-t">From first consultation <span>to lifelong results.</span></h2>
+      </div>
+      <p>Every step is led by our specialists, so you always know what comes next — from your free evaluation to your final results.</p>
+    </div>
+    <div class="steps" role="tablist" aria-label="How it works" style="order:var(--o-steps,0)">
+      {steps.map((s, i) => (
+        <button class={`step${i === 0 ? ' is-active' : ''}`} role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-i={i}>
+          <span class="step__bar"><i></i></span>
+          <span class="step__n">{String(i + 1).padStart(2, '0')}</span>
+          <span class="step__t">{s.t}</span>
+          <span class="step__d">{s.d}</span>
+        </button>
+      ))}
+    </div>
+    <div class="hiw__visual card" style="order:var(--o-vis,0)">
+      <div class="stage">
+        <img src={`${A}/stage.jpg`} alt="Vinci specialist assessing a patient's hairline" loading="lazy" decoding="async">
+        <div class="stage__ui" aria-live="polite">
+          <div class="ecard" id="hiwCard">
+            <div class="fcard__hd">
+              <span class="badge"><img data-k="icon" src={s0.card.icon} alt=""></span>
+              <span class="fcard__t"><b data-k="t">{s0.card.t}</b><span data-k="s">{s0.card.s}</span></span>
+              <span class="status"><img src={`${A}/ic-check-white.svg`} alt=""></span>
+            </div>
+            {s0.card.rows.map(([a, b], r) => <div class="ecard__row"><span data-k={`r${r}a`}>{a}</span><span data-k={`r${r}b`}>{b}</span></div>)}
+          </div>
+          {s0.nodes.map(([t, side, y], n) => <span class={`node node--${side}`} data-n={n} style={`top:${y}px`}><i></i><span>{t}</span></span>)}
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="hiwData" set:html={JSON.stringify(steps)}></script>
+</section>

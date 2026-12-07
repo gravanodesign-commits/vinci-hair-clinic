@@ -1,0 +1,41 @@
+---
+const A = '/assets/home';
+const posts = [
+  ['Hair Treatments', '5 min read', 'PRP or mesotherapy: which treatment suits you?', '/blog/prp-or-mesotherapy', 'blog-2.jpg'],
+  ['Recovery', '4 min read', 'Your first two weeks after a hair transplant', '/blog/first-two-weeks-after-hair-transplant', 'blog-3.jpg'],
+  ['Female Hair Loss', '5 min read', 'Female hair loss: causes and options', '/blog/female-hair-loss-causes-and-options', 'blog-4.jpg'],
+];
+---
+<section class="sec bg-base pad" aria-labelledby="blog-t">
+  <span class="mk mk--l"></span><span class="mk mk--r"></span>
+  <div class="wrap">
+    <div class="blog__hd">
+      <div class="head">
+        <p class="eyebrow">Blog</p>
+        <h2 class="h2" id="blog-t">Guides, results and news. <span>Straight from our specialists.</span></h2>
+      </div>
+      <a class="link-cta" href="/blog"><span>View all articles</span><img src={`${A}/ic-arrow-gold.svg`} width="20" height="20" alt=""></a>
+    </div>
+    <div class="blog__in">
+      <article class="post">
+        <a class="card" href="/blog/how-we-design-a-natural-hairline" tabindex="-1" aria-hidden="true"><div><img src={`${A}/blog-1.jpg`} alt="" loading="lazy" decoding="async"></div></a>
+        <div class="post__body">
+          <p class="meta"><b>Hair Transplant</b><i class="dot3"></i>6 min read</p>
+          <h3><a href="/blog/how-we-design-a-natural-hairline">How we design a natural hairline</a></h3>
+          <p>What our surgeons look at before a single graft is placed: your face, your age and your long-term goals.</p>
+          <a class="link-cta" href="/blog/how-we-design-a-natural-hairline"><span>Read article</span><img src={`${A}/ic-arrow-gold.svg`} width="20" height="20" alt=""></a>
+        </div>
+      </article>
+      <ul class="plist">
+        {posts.map(([cat, time, t, href, img]) => (
+          <li>
+            <span class="card card--sm"><img src={`${A}/${img}`} alt="" loading="lazy" decoding="async"></span>
+            <div class="plist__t"><p class="meta"><b>{cat}</b><i class="dot3"></i>{time}</p><h3><a href={href}>{t}</a></h3></div>
+            <img src={`${A}/ic-arrow-gray.svg`} alt="">
+          </li>
+        ))}
+      </ul>
+    </div>
+    <a class="link-cta blog__more d-none" href="/blog"><span>View all articles</span><img src={`${A}/ic-arrow-gold.svg`} width="20" height="20" alt=""></a>
+  </div>
+</section>
