@@ -1,0 +1,22 @@
+---
+const A = '/assets/home';
+const row1 = [1, 2, 3, 4, 5, 6], row2 = [7, 8, 9, 10, 11, 12];
+const loop = (r) => [...r, ...r, ...r, ...r];
+---
+<section class="sec bg-base pad" aria-labelledby="team-t">
+  <span class="mk mk--l"></span><span class="mk mk--r"></span>
+  <div class="team">
+    <div class="wrap head">
+      <p class="eyebrow">Meet the team</p>
+      <h2 class="h-xl" id="team-t">One team, <span>with you at every step.</span></h2>
+      <p class="lead">Surgeons, doctors, nurses and patient advisors who specialise in hair restoration — and stay with you long after your procedure.</p>
+    </div>
+    <div class="team-wrap">
+      <div class="tmq" aria-label="Vinci team members" role="img">
+        <div class="tmq__row">{loop(row1).map((n) => <img src={`${A}/team-${n}.jpg`} width="142" height="142" alt="" loading="lazy" decoding="async">)}</div>
+        <div class="tmq__row tmq__row--rev">{loop(row2).map((n) => <img src={`${A}/team-${n}.jpg`} width="142" height="142" alt="" loading="lazy" decoding="async">)}</div>
+      </div>
+    </div>
+    <a class="btn btn--primary btn--lg" href="/team-members">Meet the team</a>
+  </div>
+</section>

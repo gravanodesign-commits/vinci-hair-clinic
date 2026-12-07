@@ -1,0 +1,28 @@
+---
+const faqs = [
+  ['How much does a hair transplant cost?', 'The price depends on how many grafts you need and the technique used. After your free evaluation you’ll receive a personalised plan with a clear, fixed-price quote — no hidden costs.'],
+  ['Am I a good candidate for a hair transplant?', 'It depends on the cause of your hair loss and the quality of your donor hair. A specialist will assess your hair and goals at your free evaluation, and if a transplant isn’t right for you, we’ll tell you and suggest other options.'],
+  ['How long does recovery take?', 'Most patients return to light activities within a few days. Small scabs usually fall away within the first two weeks, new growth starts after a few months and final results are typically visible around 12 months.'],
+  ['Are the results permanent?', 'Transplanted hair is taken from areas resistant to hair loss, so it is designed to last. Your specialist may also recommend treatments to protect your existing hair over time.'],
+  ['Do you offer finance or monthly payments?', 'Yes. Finance options are available, subject to status. We’ll go through the options and monthly costs with you after your evaluation.'],
+  ['How do I book a free evaluation?', 'Book online in a few minutes or call your nearest clinic. Evaluations are available online or in clinic, with no obligation.'],
+];
+---
+<section class="sec bg-base pad" id="faqs" aria-labelledby="faq-t">
+  <span class="mk mk--l"></span><span class="mk mk--r"></span>
+  <div class="wrap faq__in">
+    <div class="faq__head head">
+      <p class="eyebrow">FAQs</p>
+      <h2 class="h2" id="faq-t">Frequently asked <span>questions</span></h2>
+    </div>
+    <div class="faq__list">
+      {faqs.map(([q, a]) => (
+        <details class="qa" name="faq">
+          <summary><span>{q}</span><img src="/assets/home/chev-gold.svg" alt=""></summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })}></script>
+</section>

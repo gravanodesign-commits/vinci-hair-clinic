@@ -217,3 +217,52 @@ tabs.forEach((t,i)=>t.addEventListener('click',()=>{const y=mqStack.matches?nat[
 
 
 }
+
+/* How it works: auto-advancing steps; the card + nodes update per step */
+{
+const root=document.getElementById('how-it-works');
+if(root){
+  const data=JSON.parse(document.getElementById('hiwData').textContent);
+  const steps=[...root.querySelectorAll('.step')], card=document.getElementById('hiwCard'), nodes=[...root.querySelectorAll('.node')];
+  const DUR=6000, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur=0, timer=0, visible=false;
+  root.style.setProperty('--dur',DUR+'ms');
+  const fill=i=>{
+    const c=data[i].card;
+    card.querySelector('[data-k="icon"]').src=c.icon;
+    card.querySelector('[data-k="t"]').textContent=c.t;
+    card.querySelector('[data-k="s"]').textContent=c.s;
+    c.rows.forEach(([a,b],r)=>{card.querySelector(`[data-k="r${r}a"]`).textContent=a;card.querySelector(`[data-k="r${r}b"]`).textContent=b;});
+    nodes.forEach((n,k)=>n.querySelector('span').textContent=data[i].nodes[k][0]);
+  };
+  const go=(i,user)=>{
+    clearTimeout(timer);
+    steps.forEach((s,k)=>{s.classList.toggle('is-active',k===i);s.classList.toggle('is-done',k<i);s.setAttribute('aria-selected',String(k===i));
+      const bar=s.querySelector('.step__bar i'); bar.style.animation='none'; void bar.offsetWidth; bar.style.animation='';});
+    if(i!==cur){
+      [card,...nodes].forEach(e=>e.classList.add('is-swap'));
+      setTimeout(()=>{fill(i);[card,...nodes].forEach(e=>e.classList.remove('is-swap'));},200);
+    }
+    cur=i;
+    if(!reduce && visible) timer=setTimeout(()=>go((cur+1)%steps.length),DUR);
+  };
+  steps.forEach((s,i)=>s.addEventListener('click',()=>go(i,true)));
+  new IntersectionObserver(([en])=>{visible=en.isIntersecting; visible?go(cur):clearTimeout(timer);},{threshold:.3}).observe(root);
+}
+}
+
+/* Patient stories: thumbnails switch the featured video */
+{
+const thumbs=[...document.querySelectorAll('.thumb')];
+if(thumbs.length){
+  const poster=document.getElementById('tstPoster'), cap=document.getElementById('tstCap'), dur=document.getElementById('tstDur');
+  thumbs.forEach(t=>t.addEventListener('click',()=>{
+    thumbs.forEach(o=>{o.classList.toggle('is-active',o===t);o.setAttribute('aria-selected',String(o===t));});
+    poster.style.opacity=0;
+    setTimeout(()=>{poster.src=t.dataset.poster;poster.style.opacity=1;},150);
+    cap.hidden=!t.dataset.name; document.getElementById('tstName').textContent=t.dataset.name; document.getElementById('tstMeta').textContent=t.dataset.meta;
+    dur.hidden=!t.dataset.dur; dur.textContent=t.dataset.dur;
+  }));
+  // TODO: open the story video (thumb data-video) in a lightbox once URLs are available
+}
+}

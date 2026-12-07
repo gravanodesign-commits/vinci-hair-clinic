@@ -1,0 +1,49 @@
+---
+const A = '/assets/home';
+// Video stories — poster images from Figma. Add each video's URL to `video` when available.
+const stories = [
+  { poster: 'story-1.jpg', thumb: 'story-1-thumb.jpg', name: 'James', meta: 'FUE hair transplant · London', dur: '1:42', video: '' },
+  { poster: 'svc-2.jpg', thumb: 'story-2-thumb.jpg', name: '', meta: '', dur: '', video: '' },
+  { poster: 'story-1.jpg', thumb: 'story-3-thumb.jpg', name: '', meta: '', dur: '', video: '' },
+  { poster: 'blog-1.jpg', thumb: 'story-4-thumb.jpg', name: '', meta: '', dur: '', video: '' },
+];
+const s = stories[0];
+const star = `${A}/ic-star-gold.svg`;
+---
+<section class="tst sec bg-canvas pad" aria-labelledby="tst-t">
+  <span class="mk mk--l"></span><span class="mk mk--r"></span>
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Patient stories</p>
+      <h2 class="h2" id="tst-t">Real patients, real results. <span>Hear it in their own words.</span></h2>
+      <div class="ratings">
+        <a href="https://uk.trustpilot.com/review/vincihairclinic.com" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px"><img src={`${A}/tp-stars.svg`} width="98" height="18" alt="Rated 4.5 out of 5 on Trustpilot"><b>4.5 TrustScore</b><span class="sep">460 reviews</span></a>
+        <hr>
+        <div><img src={`${A}/ic-google.svg`} width="18" height="18" alt="Google"><span class="gstars">{[1,2,3,4,5].map(() => <img src={`${A}/ic-star-green-g.svg`} width="16" height="16" alt="">)}</span><b>97% satisfaction</b><span class="sep">Google reviews</span></div>
+      </div>
+    </div>
+    <div class="tst__in">
+      <div class="video card">
+        <div class="video__in">
+          <img id="tstPoster" src={`${A}/${s.poster}`} alt="" loading="lazy" decoding="async">
+          <button class="play" type="button" id="tstPlay" aria-label="Play patient story"><img src={`${A}/ic-play-24.svg`} alt=""></button>
+          <div class="video__cap" id="tstCap"><b id="tstName">{s.name}</b><span id="tstMeta">{s.meta}</span></div>
+          <span class="dur" id="tstDur" hidden={!s.dur}>{s.dur}</span>
+        </div>
+      </div>
+      <div class="quote">
+        <div class="stars5" role="img" aria-label="5 out of 5 stars">{[1,2,3,4,5].map(() => <img src={star} alt="">)}</div>
+        <blockquote>“From my first consultation to my final check-up, the team made me feel looked after. A year on, I finally recognise myself in the mirror again.”</blockquote>
+        <cite><b>James</b><span>FUE hair transplant · London — placeholder, replace with a real review</span></cite>
+        <hr>
+        <div class="thumbs" role="tablist" aria-label="More patient stories">
+          {stories.map((st, i) => (
+            <button class={`thumb${i === 0 ? ' is-active' : ''}`} type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} aria-label={`Watch patient story ${i + 1}`} data-poster={`${A}/${st.poster}`} data-name={st.name} data-meta={st.meta} data-dur={st.dur} data-video={st.video}>
+              <img src={`${A}/${st.thumb}`} alt="" loading="lazy" decoding="async"><span><img src={`${A}/ic-play-14.svg`} alt=""></span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
